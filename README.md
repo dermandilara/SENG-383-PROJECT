@@ -1,6 +1,6 @@
 # SENG 383 – AI-Assisted Child Development Platform
 
-Team Hexagon: Samet Coşkun, Derman Dilara Arslan, Emre Güven.
+Team Hexagon: Samet Coşkun, Derman Dilara Arslan, Emre Güven
 
 ## Status and releases
 
