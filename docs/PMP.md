@@ -107,7 +107,7 @@ The Jira board has one sprint per academic week, which is more detailed than the
 
 **M7 calculation rule:** Include tasks due from selected Monday inclusive to next Monday exclusive, report completion counts and percentage (2 decimal places) overall and per development area; no-task week returns 0% with explicit empty message.
 
-**Open items:** Attach the authentic Jira image to docs/img; validate GitHub Models with a server-side credential and a real successful response before claiming live AI is operational. Do not put provider tokens into GitHub source or public documents.
+**Open items:** Attach the authentic Jira image to docs/img; validate Gemini API with a server-side credential and a real successful response before claiming live AI is operational. Do not put provider tokens into GitHub source or public documents.
 
 **Process deviations:** Week 10 code was reviewed in one consolidated PR. External SENG 440 meetings were cancelled by course update; internal review and automated tests were retained.
 
@@ -125,3 +125,6 @@ The Jira board has one sprint per academic week, which is more detailed than the
 
 - **What worked well in using Jira:** To be recorded at final evaluation.
 - **What we would do differently:** To be recorded at final evaluation.
+
+
+**Provider note (2026-11-28):** GitHub Models was retired 2026-07-30. SCRUM-52 proposes Gemini API as the supported live provider in a separate reviewed PR. The existing mock tests are not proof of a real external API response; this requires a team member's private Gemini key and explicit verification. See README's local verification command.

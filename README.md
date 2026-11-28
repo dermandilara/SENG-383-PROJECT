@@ -6,7 +6,7 @@ Team Hexagon: Samet Coşkun, Derman Dilara Arslan, Emre Güven
 
 - **v0.0:** React/Vite → Express → SQLite walking skeleton using only synthetic demo tasks. Git tag: `v0.0`.
 - **Week 7 implementation merged to main:** M1 login/JWT/role-aware UI and initial M2–M4 authorized API/screens. These M1–M4 features were published as the **v0.1 GitHub release** after peer review and CI.
-- **v0.2 (published 2026-11-28):** M5 observations, M6 protected documents, M7 weekly statistics, M8 role-based AI summary (mock and optional live provider). PR #9 peer-reviewed, merged; CI green.
+- **v0.2 (published 2026-11-28):** M5 observations, M6 protected documents, M7 weekly statistics, M8 role-based AI summary (mock mode and optional Gemini API). PR #9 peer-reviewed, merged; CI green.
 
 ## Requirements
 
@@ -62,7 +62,7 @@ After `npm run seed`, all these fictional accounts use password `DemoPass123!` (
 - `GET/POST /api/children/:childId/events`: M3 weekly events
 - `GET/POST /api/children/:childId/tasks`, `PATCH /api/tasks/:taskId/done`: M4 tasks
 
-M1–M4 were published in v0.1; M5–M8 were merged through reviewed PR #9 and published in v0.2. Live AI provider access is configurable but has not been tested with a real credential.
+M1–M4 were published in v0.1; M5–M8 were merged through reviewed PR #9 and published in v0.2. Live Gemini access is configurable but has not been tested with a real credential.
 
 ## Tests
 
@@ -102,6 +102,8 @@ Four new sections appear for signed-in adults: **M5 observations** (specialist w
 
 API: `GET/POST /api/children/:childId/observations`, `PATCH /api/observations/:id`; `GET/POST /api/children/:childId/documents`, `GET /api/documents/:id/download`; `GET /api/children/:childId/statistics?week=YYYY-MM-DD`; `POST /api/children/:childId/summary`, `POST /api/summaries/:id/feedback`. M6 uses a small base64 JSON upload payload with server-side magic-byte checks, storing synthetic bytes in SQLite; protected download requires an Authorization header.
 
-**AI configuration:** Local/CI default `AI_MODE=mock` (deterministic demonstration; no real provider call). To use GitHub Models, configure `AI_MODE=github` and `GITHUB_TOKEN` only in the backend environment (optional `GITHUB_MODEL`, default `openai/gpt-4.1-mini`). The token must never be committed or exposed to frontend users. No real child data. AI output is advisory only, never a diagnosis/treatment.
+**AI configuration:** Local/CI default `AI_MODE=mock` (deterministic test output, **not** a live AI response). GitHub Models was retired by GitHub on 2026-07-30; the former GitHub Models endpoint is unsupported. To use **Gemini API**, configure `AI_MODE=gemini` and `GEMINI_API_KEY` only in the backend terminal; optional `GEMINI_MODEL` defaults to `gemini-2.5-flash-lite` (verify model availability for your account). Do not commit credentials or real child data. Output is advisory, not a diagnosis or treatment.
 
-**Acceptance:** Run `cd backend && npm test` and read the branch coverage in the printed report; target >=40%. Run `cd frontend && npm test && npm run build`; run Playwright on a seeded local app for the 3 critical flows. PR review, CI and the v0.2 release are complete. The real dated Jira board screenshot supplied in the conversation still needs to be uploaded to `docs/img/jira-v02.png` (do not fabricate it). Live GitHub Models API success remains unverified.
+**Live Gemini verification, on Windows PowerShell:** Obtain a key via [Google AI Studio](https://aistudio.google.com/apikey). In a local terminal in the `backend` directory, set `$env:AI_MODE='gemini'`, then `$env:GEMINI_API_KEY=Read-Host 'Gemini API key'`. Run `node src/checkGemini.js` to send *synthetic-only* data and print the actual AI response. The key is neither printed nor stored by the script. A successful output is the evidence needed for the live-provider Jira ticket. If the provider returns HTTP 403 or 404, verify key permissions, model access and `GEMINI_MODEL`; do not claim success until a real response is received.
+
+**Acceptance:** Run `cd backend && npm test` and read the branch coverage in the printed report; target >=40%. Run `cd frontend && npm test && npm run build`; run Playwright on a seeded local app for the 3 critical flows. PR review, CI and the v0.2 release are complete. The real dated Jira board screenshot supplied in the conversation still needs to be uploaded to `docs/img/jira-v02.png` (do not fabricate it). Live Gemini API success remains unverified.

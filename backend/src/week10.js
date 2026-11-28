@@ -115,8 +115,8 @@ function registerWeek10Routes(app,db) {
       const summary=await makeSummary(context);
       const record=db.prepare('INSERT INTO ai_summaries(child_id,requested_by,week_start,role,summary_text,source_ids_json) VALUES(?,?,?,?,?,?)')
         .run(child.id,req.user.id,range[0],req.user.role,summary,JSON.stringify(sources));
-      res.status(201).json({id:Number(record.lastInsertRowid),label:'AI-generated',mode:process.env.AI_MODE==='github'?'github':'mock',text:summary,sources});
-    }catch(e){res.status(502).json({error:'AI summary provider unavailable. Try mock mode.'});}
+      res.status(201).json({id:Number(record.lastInsertRowid),label:'AI-generated',mode:process.env.AI_MODE==='gemini'?'gemini':'mock',text:summary,sources});
+    }catch(e){res.status(502).json({error:'AI summary provider unavailable. Check the server-side GEMINI_API_KEY, model and network connection.'});}
   });
   app.post('/api/summaries/:id/feedback',authenticate,(req,res)=>{
     const id=Number(req.params.id),feedback=req.body?.feedback;
