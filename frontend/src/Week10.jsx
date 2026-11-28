@@ -29,13 +29,15 @@ export default function Week10({token,role,userId,childId,week,refreshKey}) {
       setFile(null);e.target.reset();
     });
   }
-  async function download(id) {
+  async function download(id,view=false) {
     setError('');
     try{
       const res=await fetch('/api/documents/'+id+'/download',{headers:{Authorization:'Bearer '+token}});
       if(!res.ok)throw Error((await res.json()).error||'Download failed');
-      const blob=await res.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');
-      a.href=url;a.download='synthetic-document-'+id;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      const blob=await res.blob(),url=URL.createObjectURL(blob);
+      if(view){window.open(url,'_blank','noopener,noreferrer');setTimeout(()=>URL.revokeObjectURL(url),60000);}
+      else{const ext={'application/pdf':'.pdf','image/png':'.png','image/jpeg':'.jpg','image/gif':'.gif'}[blob.type]||'';
+        const a=document.createElement('a');a.href=url;a.download='synthetic-document-'+id+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
     }catch(e){setError(e.message);}
   }
   if(role==='child')return null;
@@ -74,7 +76,7 @@ export default function Week10({token,role,userId,childId,week,refreshKey}) {
       </form>
       {docs.length===0?<p>No documents yet.</p>:<ul>{docs.map(d=><li key={d.id}>
         {d.name} — {d.type} — {d.uploader} — {d.uploadedAt.slice(0,10)}
-        <button type="button" onClick={()=>download(d.id)}>Download</button>
+        <button type="button" onClick={()=>download(d.id,true)}>View</button> <button type="button" onClick={()=>download(d.id)}>Download</button>
       </li>)}</ul>}
     </section>
     <section className="subsection">
