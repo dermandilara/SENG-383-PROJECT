@@ -88,15 +88,29 @@ The Jira board has one sprint per academic week, which is more detailed than the
 
 **Week 7 hand-in status:** PMP-3 initial progress review is complete in writing; GitHub PR #3 merged. The detailed **mid-term evidence screenshot** remains explicitly scheduled for the Week 8/9 checkpoint in the workflow guide, so it is not represented as already captured. Update the table and attach the real screenshot then. The team should follow the newer course cancellation of external test meetings.
 
-## PMP-4. Progress Review: v0.2
+## PMP-4. Progress Review: v0.2 (Week 9–10, 2026-11-28 draft)
 
-**Jira board screenshot:** To be added in `docs/img/`.
+**Evidence note:** This is an honest progress snapshot, not a claim that v0.2 has shipped. A Week 10 implementation branch and PR were prepared for peer review. Do not mark delivery complete until the PR is reviewed and merged, CI confirms all tests and coverage, and a published release points to the approved main commit.
 
-| Epic | Planned for this point | Status |
+**Jira board screenshot:** A real dated screenshot must be captured manually from the authenticated Jira board and committed to `docs/img/jira-v02.png`; none is fabricated here.
+
+| Epic | Requirement | Actual status as of 2026-11-28 |
 |---|---|---|
-| M5–M8 | v0.2 release | Not started / update during review |
+| M1–M4 | v0.1 features | Implemented on main, v0.1 GitHub release published |
+| M5 | Specialist dated observations and edited marker | Week 10 candidate backend/UI/tests written; review and CI pending |
+| M6 | Authenticated PDF/image upload, list, download | Week 10 candidate backend/UI/tests written; review and CI pending |
+| M7 | Selected-week task completion overall/by-area | Week 10 candidate backend/UI/tests written; review and CI pending |
+| M8 | Role-based AI summaries and references/feedback | Week 10 candidate mock/GitHub Models backend/UI/tests written; review and CI pending |
+| Testing | 3 SRS critical E2E flows, branch coverage >=40% | Dedicated Playwright critical flow scenarios prepared; verify workflow results and coverage report before acceptance |
+| Release | v0.2 GitHub tag and release | **Not yet created; blocked on PR review and passing CI** |
 
-**Changes to the plan (if any):** To be updated.
+**Calculation rule for M7:** Use the selected Monday–Sunday period, include tasks with a due date on or after Monday and before the following Monday, count tasks whose `done` field is true, compute `100 * done / total` to two decimal places for all tasks and each `area`. For zero tasks show 0% and an explicit empty-week message. The selected week in the React calendar is shared with statistics.
+
+**AI setup for M8:** Mock mode is the reproducible default for CI and local demos. Live GitHub Models requests require an authorized server-side `GITHUB_TOKEN` and `AI_MODE=github`; no user data is permitted, and prompts are different for parent and specialist. The mock is not a substitute for proving live provider integration if the instructor requests that evidence.
+
+**Plan changes / risks:** M5–M8 were not previously implemented on main and are being integrated in a single Week 10 candidate. This concentrates review risk; keep the PR open until a teammate tests each module and the branch reaches coverage >=40%. Prior SENG 440 external meetings were cancelled as communicated by the student team; usual internal PR review and CI still apply.
+
+**Evidence:** Jira SCRUM-8, SCRUM-28 and SCRUM-43–54; GitHub v0.1 release, current Week 10 PR and CI runs.
 
 ## PMP-5. Progress Review: Final (v1.0)
 

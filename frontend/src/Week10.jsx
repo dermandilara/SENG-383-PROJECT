@@ -4,7 +4,7 @@ async function request(path,token,options={}) {
   if(!res.ok){const j=await res.json().catch(()=>({}));throw Error(j.error||'Request failed: '+res.status);}
   return res.status===204?null:res.json();
 }
-export default function Week10({token,role,childId,week,refreshKey}) {
+export default function Week10({token,role,userId,childId,week,refreshKey}) {
   const [observations,setObservations]=useState([]),[docs,setDocs]=useState([]),[stats,setStats]=useState(null);
   const [note,setNote]=useState(''),[observedOn,setObservedOn]=useState('2026-11-18');
   const [editing,setEditing]=useState(null),[editText,setEditText]=useState('');
@@ -52,8 +52,8 @@ export default function Week10({token,role,childId,week,refreshKey}) {
         <button disabled={busy}>Add observation</button>
       </form>}
       {observations.length===0?<p>No observations yet.</p>:
-        <ul>{observations.map(o=><li key={o.id}>{o.observedOn} — {o.author}: {o.note} {o.edited&&<strong>(edited)</strong>}
-          {role==='specialist'&&o.authorId!==undefined&&
+        <ul>{observations.map(o=><li key={o.id} id={'source-observation-'+o.id}>{o.observedOn} — {o.author}: {o.note} {o.edited&&<strong>(edited)</strong>}
+          {role==='specialist'&&o.authorId===userId&&
            <button type="button" onClick={()=>{setEditing(o.id);setEditText(o.note);}}>Edit</button>}
           {editing===o.id&&<form onSubmit={e=>{e.preventDefault();act(async()=>{
             await request('/api/observations/'+o.id,token,{method:'PATCH',body:JSON.stringify({note:editText})});
@@ -95,7 +95,7 @@ export default function Week10({token,role,childId,week,refreshKey}) {
       {result&&<div><strong>{result.label} ({result.mode} mode)</strong>
         <p>{result.text}</p><p><strong>Source records:</strong></p>
         {result.sources.length?<ul>{result.sources.map((s,i)=><li key={i}>
-          {s.kind} #{s.id}: {s.label}
+          <a href={'#source-'+s.kind+'-'+s.id}>{s.kind} #{s.id}: {s.label}</a>
         </li>)}</ul>:<p>No records in selected week.</p>}
         <button type="button" onClick={()=>act(()=>request('/api/summaries/'+result.id+'/feedback',token,{method:'POST',body:JSON.stringify({feedback:'helpful'})}))}>Helpful</button>
         <button type="button" onClick={()=>act(()=>request('/api/summaries/'+result.id+'/feedback',token,{method:'POST',body:JSON.stringify({feedback:'incorrect'})}))}>Incorrect</button>
