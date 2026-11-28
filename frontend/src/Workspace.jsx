@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import Week10 from './Week10';
 import { mondayOf, shiftWeek, weekDays, localDateKey } from './weekStart';
 
 async function api(path, token, options = {}) {
@@ -136,7 +137,7 @@ export default function Workspace({ session }) {
           const dayEvents = events.filter(event => localDateKey(new Date(event.startsAt)) === day.date);
           return <div className="week-day" key={day.date}>
             <h4>{day.label}</h4>
-            {dayEvents.length ? <ul>{dayEvents.map(event => <li key={event.id}>
+            {dayEvents.length ? <ul>{dayEvents.map(event => <li key={event.id} id={'source-event-'+event.id}>
               <strong>{event.title}</strong>
               <small>{new Date(event.startsAt).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' })}</small>
             </li>)}</ul> : <p className="empty-day">No events</p>}
@@ -153,7 +154,7 @@ export default function Workspace({ session }) {
 
     {childId && <section className="subsection">
       <h3>M4 — Tasks</h3>
-      <ul>{tasks.map(t => <li key={t.id}>
+      <ul>{tasks.map(t => <li key={t.id} id={'source-task-'+t.id}>
         <strong>{t.title}</strong> — {t.area}, due {t.dueDate} — {t.done ? 'Done' : 'To do'}
         {role === 'child' && !t.done && <button type="button" onClick={() => done(t.id)}>Mark done</button>}
       </li>)}</ul>
@@ -165,5 +166,6 @@ export default function Workspace({ session }) {
         <button>Assign task</button>
       </form>}
     </section>}
+    {childId && role !== 'child' && <Week10 token={token} role={role} userId={session.user.id} childId={childId} week={week} refreshKey={tasks.map(t => t.id + ':' + t.done).join(',')} />}
   </div>;
 }

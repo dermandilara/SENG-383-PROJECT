@@ -168,11 +168,11 @@ erDiagram
 
 **Constraints:** `users.email` is unique; `specialist_links(child_id, specialist_id)` is unique. Use foreign keys and indexes on `child_id`, date/week and assignee fields. Stored document filenames are generated, never directly taken from user input. The role is restricted to `parent`, `specialist`, `child`. Seed data must be synthetic.
 
-**Implementation status:** The `v0.0` tag has only `demo_tasks`. Current `main` additionally contains `users`, `children`, `specialist_links`, `events` and `tasks`; the observations, documents and AI summary tables remain a design for M5–M8.
+**Implementation status:** The `v0.0` tag has only `demo_tasks`. Current `main` additionally contains `users`, `children`, `specialist_links`, `events` and `tasks`; tables for M5 observations, M6 documents and M8 summaries were added in the Week 10 development branch, pending PR review and merge.
 
 ## 4. API / Interfaces
 
-Paths below are the API design contract. M1–M4 endpoints have initial implementations on current `main` with JWT and child-specific access checks; M5–M8 endpoints are planned, not implemented.
+Paths below are the API design contract. M1–M4 endpoints have initial implementations on current `main` with JWT and child-specific access checks; M5–M8 candidate endpoints are implemented on the Week 10 development branch, not yet merged or released.
 
 | Method | Endpoint | Description / authorized user | Module |
 |---|---|---|---|
@@ -277,7 +277,7 @@ sequenceDiagram
 
 ## 6. User Interface
 
-The following are **wireframe sketches**, not screenshots of completed screens. The real UI will be implemented in later module PRs.
+The following are **wireframe sketches**, not screenshots. M1–M4 have working v0.1 screens; M5–M8 UI is proposed in the Week 10 pull request.
 
 | Screen | Sketch / planned main elements | Module |
 |---|---|---|
@@ -301,7 +301,7 @@ flowchart TB
   Child --> Own[Own tasks: mark done]
 ```
 
-The current Week 5 demo UI can be reviewed in `frontend/src/main.jsx`. Add actual screenshots to `docs/img/` only after implementing the screens.
+The old Week 5 demo remains on the logged-out screen; role-based working UI is in `frontend/src/Workspace.jsx` and Week 10 candidate UI is in `frontend/src/Week10.jsx`. Only add genuine screenshots to `docs/img/`.
 
 ## 7. Change Log
 
@@ -309,5 +309,16 @@ The current Week 5 demo UI can be reviewed in `frontend/src/main.jsx`. Add actua
 |---|---|---|
 | 2026-10-25 | Initial architecture outline | Team |
 | 2026-11-07 | Expanded architecture, module mapping, ER model, API contract, three flows and UI wireframes | Team draft via coding assistant; pending team review |
+| 2026-11-28 | M5–M8 implementation candidate, SQLite BLOB document storage, Monday due-date statistics and mock/GitHub Models adapter | Week 10 branch; awaiting review |
 
 **Design boundaries:** No sign-up/invitation service, no admin panel, no mobile app, no cloud deployment, no diagnosis/treatment output, and no real child data.
+
+
+## Week 10 implementation notes (candidate, not released)
+
+- **M5:** `observations` stores `child_id`, `author_id`, `observed_on`, `note`, `edited` and `edited_at`. The linked author can edit; adults can read, children cannot.
+- **M6:** `documents` stores small, synthetic PDF/PNG/JPEG/GIF bytes in SQLite as BLOB plus filename, MIME, uploader, size and timestamp. API validates file signatures and 3 MB limit; protected downloads require JWT. The UI supports View and Download without exposing public file paths.
+- **M7:** Selected Monday start date defines a half-open 7-day range. Tasks are included by due date; overall and per-development-area completion percentages are calculated server-side and rounded to two decimal places. Empty week returns 0%.
+- **M8:** `ai_summaries` records the requesting adult, role, week, summary text, JSON source IDs and feedback. `summaryProvider.js` is the only provider adapter: deterministic mock by default or GitHub Models when configured with backend-only credentials. Role-specific prompts and JWT permission checks precede summary generation. Sources refer only to authorized task/event/observation records; no diagnosis or decisions.
+
+**Release gate:** M1–M4 published as `v0.1`; all M5–M8 changes are provisional until GitHub PR #9 receives a teammate review, branch coverage >=40% and browser E2E pass, the merge is completed and `v0.2` is published.

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "node src/server.js",
-    "test": "jest --runInBand --coverage",
+    "test": "jest --runInBand --coverage --coverageReporters=text --coverageReporters=json-summary",
     "seed": "node src/seed.js"
   },
   "engines": {
