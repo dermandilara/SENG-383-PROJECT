@@ -151,5 +151,8 @@ flowchart LR
 |---|---|---|
 | 2026-10-25 | Initial outline for Week 5 skeleton | Team |
 | 2026-11-07 | Expanded M1–M8 functional requirements, NFRs, and critical acceptance flows from the course assignment | Team draft via coding assistant; pending team review |
+| 2026-11-28 | Clarified weekly statistics boundary and Week 10 candidate acceptance; all code changes still require review | Week 10 candidate |
 
-**Status note:** This is a requirements document, not an assertion that M1–M8 are already implemented. The v0.0 demo task API is an initial technical proof only.
+**M7 measurement rule:** The selected week begins on Monday and ends before the next Monday. Include each assigned task based on its **due date**. Completion percentage = completed tasks / tasks due in that week × 100, rounded to two decimals. Group tasks by development area. A week with zero tasks returns 0% with a visible empty-week message.
+
+**Status note:** This is a requirements document, not an assertion that v0.2 is published. M1–M4 were released in v0.1; M5–M8 implementation is proposed in Week 10 PR #9, awaiting team review and CI.
