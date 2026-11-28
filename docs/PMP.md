@@ -88,29 +88,28 @@ The Jira board has one sprint per academic week, which is more detailed than the
 
 **Week 7 hand-in status:** PMP-3 initial progress review is complete in writing; GitHub PR #3 merged. The detailed **mid-term evidence screenshot** remains explicitly scheduled for the Week 8/9 checkpoint in the workflow guide, so it is not represented as already captured. Update the table and attach the real screenshot then. The team should follow the newer course cancellation of external test meetings.
 
-## PMP-4. Progress Review: v0.2 (Week 9–10, 2026-11-28 draft)
+## PMP-4. Progress Review: v0.2 (verified 2026-11-28)
 
-**Evidence note:** This is an honest progress snapshot, not a claim that v0.2 has shipped. A Week 10 implementation branch and PR were prepared for peer review. Do not mark delivery complete until the PR is reviewed and merged, CI confirms all tests and coverage, and a published release points to the approved main commit.
+**Release:** [v0.2](https://github.com/dermandilara/SENG-383-PROJECT/releases/tag/v0.2) was published 2026-11-28. PR [#9](https://github.com/dermandilara/SENG-383-PROJECT/pull/9) was approved by Derman Dilara Arslan and merged into `main` at commit `ef646c49ad8a133b319e067a5f6810ddf9b7b99a`.
 
-**Jira board screenshot:** A real dated screenshot must be captured manually from the authenticated Jira board and committed to `docs/img/jira-v02.png`; none is fabricated here.
+**CI:** The merged main commit passed backend Jest/Supertest, frontend Vitest, production build and Playwright Chromium E2E. Backend Jest enforces >=40% global branch coverage. The SRS critical flows have separate browser tests: login/roles, specialist link/unlink and parent-assigned/child-completed tasks.
 
-| Epic | Requirement | Actual status as of 2026-11-28 |
-|---|---|---|
-| M1–M4 | v0.1 features | Implemented on main, v0.1 GitHub release published |
-| M5 | Specialist dated observations and edited marker | Week 10 candidate backend/UI/tests written; review and CI pending |
-| M6 | Authenticated PDF/image upload, list, download | Week 10 candidate backend/UI/tests written; review and CI pending |
-| M7 | Selected-week task completion overall/by-area | Week 10 candidate backend/UI/tests written; review and CI pending |
-| M8 | Role-based AI summaries and references/feedback | Week 10 candidate mock/GitHub Models backend/UI/tests written; review and CI pending |
-| Testing | 3 SRS critical E2E flows, branch coverage >=40% | Dedicated Playwright critical flow scenarios prepared; verify workflow results and coverage report before acceptance |
-| Release | v0.2 GitHub tag and release | **Not yet created; blocked on PR review and passing CI** |
+**Board evidence:** A real Jira Sprint 4/Sprint 5 screenshot was captured and supplied by a team member on 2026-11-28. The screenshot is **not yet stored in the repository**. Save the unmodified source image at `docs/img/jira-v02.png`; do not fabricate a screenshot. The captured board displayed SCRUM-28 and SCRUM-52 as To Do and Sprint 5 with no assigned tasks at that moment.
 
-**Calculation rule for M7:** Use the selected Monday–Sunday period, include tasks with a due date on or after Monday and before the following Monday, count tasks whose `done` field is true, compute `100 * done / total` to two decimal places for all tasks and each `area`. For zero tasks show 0% and an explicit empty-week message. The selected week in the React calendar is shared with statistics.
+| Module | Verified progress |
+|---|---|
+| M1–M4 | Previously released as v0.1; included in v0.2 |
+| M5 | Specialist dated observations / edited marker merged and tested |
+| M6 | Protected PDF/image upload, list, view and download merged and tested |
+| M7 | Monday–Sunday task completion overall and per-area merged and tested |
+| M8 | Role-aware AI summary and feedback, mock mode and optional provider adapter merged and tested; **live provider call not yet verified** |
+| v0.2 | Published, CI successful, reviewed PR merged |
 
-**AI setup for M8:** Mock mode is the reproducible default for CI and local demos. Live GitHub Models requests require an authorized server-side `GITHUB_TOKEN` and `AI_MODE=github`; no user data is permitted, and prompts are different for parent and specialist. The mock is not a substitute for proving live provider integration if the instructor requests that evidence.
+**M7 calculation rule:** Include tasks due from selected Monday inclusive to next Monday exclusive, report completion counts and percentage (2 decimal places) overall and per development area; no-task week returns 0% with explicit empty message.
 
-**Plan changes / risks:** M5–M8 were not previously implemented on main and are being integrated in a single Week 10 candidate. This concentrates review risk; keep the PR open until a teammate tests each module and the branch reaches coverage >=40%. Prior SENG 440 external meetings were cancelled as communicated by the student team; usual internal PR review and CI still apply.
+**Open items:** Attach the authentic Jira image to docs/img; validate GitHub Models with a server-side credential and a real successful response before claiming live AI is operational. Do not put provider tokens into GitHub source or public documents.
 
-**Evidence:** Jira SCRUM-8, SCRUM-28 and SCRUM-43–54; GitHub v0.1 release, current Week 10 PR and CI runs.
+**Process deviations:** Week 10 code was reviewed in one consolidated PR. External SENG 440 meetings were cancelled by course update; internal review and automated tests were retained.
 
 ## PMP-5. Progress Review: Final (v1.0)
 
