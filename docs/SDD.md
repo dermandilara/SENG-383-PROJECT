@@ -9,7 +9,7 @@
 
 ## 1. Architecture Overview
 
-The application uses a simple client-server structure. A React/Vite frontend calls an Express REST API; the backend applies authentication and child-specific authorization before reading or writing SQLite data. An AI service adapter will call the chosen provider (Gemini or GitHub Models) or a deterministic mock for tests and CI.
+The application uses a simple client-server structure. A React/Vite frontend calls an Express REST API; the backend applies authentication and child-specific authorization before reading or writing SQLite data. An AI service adapter will call the chosen provider (Gemini or Gemini API) or a deterministic mock for tests and CI.
 
 ```mermaid
 flowchart LR
@@ -30,7 +30,7 @@ flowchart LR
 | Backend | Node.js + Express, REST JSON |
 | Database | SQLite using better-sqlite3 |
 | Authentication | JWT; passwords hashed with bcrypt |
-| AI | Gemini API or GitHub Models through one backend adapter; mandatory mock mode |
+| AI | Gemini API or Gemini API through one backend adapter; mandatory mock mode |
 | Testing | Jest + Supertest (API), Vitest (frontend), Playwright (E2E) |
 | CI | GitHub Actions |
 | Deployment | Local only via README; no Docker/cloud deployment |
@@ -309,7 +309,7 @@ The old Week 5 demo remains on the logged-out screen; role-based working UI is i
 |---|---|---|
 | 2026-10-25 | Initial architecture outline | Team |
 | 2026-11-07 | Expanded architecture, module mapping, ER model, API contract, three flows and UI wireframes | Team draft via coding assistant; pending team review |
-| 2026-11-28 | M5–M8 implementation candidate, SQLite BLOB document storage, Monday due-date statistics and mock/GitHub Models adapter | Week 10 branch; awaiting review |
+| 2026-11-28 | M5–M8 implementation candidate, SQLite BLOB document storage, Monday due-date statistics and mock/Gemini API adapter | Week 10 branch; awaiting review |
 
 **Design boundaries:** No sign-up/invitation service, no admin panel, no mobile app, no cloud deployment, no diagnosis/treatment output, and no real child data.
 
@@ -319,6 +319,9 @@ The old Week 5 demo remains on the logged-out screen; role-based working UI is i
 - **M5:** `observations` stores `child_id`, `author_id`, `observed_on`, `note`, `edited` and `edited_at`. The linked author can edit; adults can read, children cannot.
 - **M6:** `documents` stores small, synthetic PDF/PNG/JPEG/GIF bytes in SQLite as BLOB plus filename, MIME, uploader, size and timestamp. API validates file signatures and 3 MB limit; protected downloads require JWT. The UI supports View and Download without exposing public file paths.
 - **M7:** Selected Monday start date defines a half-open 7-day range. Tasks are included by due date; overall and per-development-area completion percentages are calculated server-side and rounded to two decimal places. Empty week returns 0%.
-- **M8:** `ai_summaries` records the requesting adult, role, week, summary text, JSON source IDs and feedback. `summaryProvider.js` is the only provider adapter: deterministic mock by default or GitHub Models when configured with backend-only credentials. Role-specific prompts and JWT permission checks precede summary generation. Sources refer only to authorized task/event/observation records; no diagnosis or decisions.
+- **M8:** `ai_summaries` records the requesting adult, role, week, summary text, JSON source IDs and feedback. `summaryProvider.js` is the only provider adapter: deterministic mock by default or Gemini API when configured with backend-only credentials. Role-specific prompts and JWT permission checks precede summary generation. Sources refer only to authorized task/event/observation records; no diagnosis or decisions.
 
 **Release gate:** M1–M4 published as `v0.1`; all M5–M8 changes are provisional until GitHub PR #9 receives a teammate review, branch coverage >=40% and browser E2E pass, the merge is completed and `v0.2` is published.
+
+
+**Provider note (2026-11-28):** GitHub Models was retired 2026-07-30. SCRUM-52 proposes Gemini API as the supported live provider in a separate reviewed PR. The existing mock tests are not proof of a real external API response; this requires a team member's private Gemini key and explicit verification. See README's local verification command.
