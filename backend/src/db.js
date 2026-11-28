@@ -47,6 +47,11 @@ function openDatabase(file = process.env.DB_PATH || path.join(__dirname, '..', '
       done INTEGER NOT NULL DEFAULT 0,
       completed_at TEXT
     );
+    CREATE TABLE IF NOT EXISTS observations (id INTEGER PRIMARY KEY AUTOINCREMENT, child_id INTEGER NOT NULL REFERENCES children(id), author_id INTEGER NOT NULL REFERENCES users(id), observed_on TEXT NOT NULL, note TEXT NOT NULL, edited INTEGER NOT NULL DEFAULT 0, edited_at TEXT);
+    CREATE TABLE IF NOT EXISTS documents (id INTEGER PRIMARY KEY AUTOINCREMENT, child_id INTEGER NOT NULL REFERENCES children(id), uploaded_by INTEGER NOT NULL REFERENCES users(id), file_name TEXT NOT NULL, mime_type TEXT NOT NULL, byte_length INTEGER NOT NULL, file_data BLOB NOT NULL, created_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS ai_summaries (id INTEGER PRIMARY KEY AUTOINCREMENT, child_id INTEGER NOT NULL REFERENCES children(id), requested_by INTEGER NOT NULL REFERENCES users(id), week_start TEXT NOT NULL, role TEXT NOT NULL, summary_text TEXT NOT NULL, source_ids_json TEXT NOT NULL, feedback TEXT);
+    CREATE INDEX IF NOT EXISTS idx_obs_child_date ON observations(child_id,observed_on);
+    CREATE INDEX IF NOT EXISTS idx_docs_child ON documents(child_id);
     CREATE INDEX IF NOT EXISTS idx_events_child_start ON events(child_id, starts_at);
     CREATE INDEX IF NOT EXISTS idx_tasks_child_due ON tasks(child_id, due_date);
   `);

@@ -5,11 +5,12 @@ const jwt = require('jsonwebtoken');
 const { openDatabase } = require('./db');
 const { authenticate, canAccessChild, secret } = require('./auth');
 const { registerModuleRoutes } = require('./modules');
+const { registerWeek10Routes } = require('./week10');
 
 function createApp(db = openDatabase()) {
   const app = express();
   app.use(cors({ origin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173' }));
-  app.use(express.json({ limit: '32kb' }));
+  app.use(express.json({ limit: '5mb' }));
   app.get('/api/health', (_req, res) => res.json({ status: 'ok', version: 'v0.0' }));
 
   // Public v0.0 synthetic demo only, not the M4 protected task module.
@@ -50,6 +51,7 @@ function createApp(db = openDatabase()) {
   });
 
   registerModuleRoutes(app, db);
+  registerWeek10Routes(app, db);
   return app;
 }
 module.exports = { createApp };
