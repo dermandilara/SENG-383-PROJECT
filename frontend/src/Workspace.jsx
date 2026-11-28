@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import Week10 from './Week10';
 import { mondayOf, shiftWeek, weekDays, localDateKey } from './weekStart';
 
 async function api(path, token, options = {}) {
@@ -165,5 +166,6 @@ export default function Workspace({ session }) {
         <button>Assign task</button>
       </form>}
     </section>}
+    {childId && role !== 'child' && <Week10 token={token} role={role} childId={childId} week={week} refreshKey={tasks.map(t => t.id + ':' + t.done).join(',')} />}
   </div>;
 }
