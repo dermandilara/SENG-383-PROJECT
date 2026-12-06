@@ -113,16 +113,16 @@ The Jira board has one sprint per academic week, which is more detailed than the
 
 ## PMP-5. Progress Review: Final Preparation (Week 11, December 7–13, 2026)
 
-**Status:** Week 11 preparation draft started on **2026-12-06** (ahead of the planned week). This is a **progress review and readiness plan**, **not** a claim that v1.0, final acceptance, the final report, or the instructor demo already happened. The course's main assignment requires PMP section 5 in Week 11 and final v1.0/report/60% branch coverage/M1–M8 E2E/PMP-6 in Week 12. The workflow guide refers to PMP-5 as a final evaluation review; this section is a Week 11 baseline to be updated with actual Week 11 evidence. The main assignment takes precedence where timelines differ.
+**Status:** Week 11 preparation draft started on **2026-12-06**; Jira M1–M4 epic reconciliation performed in the same planning session (ahead of the planned week). This is a **progress review and readiness plan**, **not** a claim that v1.0, final acceptance, the final report, or the instructor demo already happened. The course's main assignment requires PMP section 5 in Week 11 and final v1.0/report/60% branch coverage/M1–M8 E2E/PMP-6 in Week 12. The workflow guide refers to PMP-5 as a final evaluation review; this section is a Week 11 baseline to be updated with actual Week 11 evidence. The main assignment takes precedence where timelines differ.
 
 ### Evidence-based progress snapshot (2026-12-06)
 
 | Scope | Expected by end of Week 11 | Current observed status / remaining work |
 |---|---|---|
-| M1 – Login and roles | Functional and under regression review | Backend/frontend and CI implemented; related Jira tasks SCRUM-31–33 Done, epic SCRUM-11 still In Progress before board reconciliation |
-| M2 – Specialist links | Functional; revoked access validated | API and E2E flow merged; tasks SCRUM-34–36 Done, epic SCRUM-12 still In Progress before reconciliation |
-| M3 – Weekly schedule | Working weekly event calendar | Event and calendar browser flow merged; tasks SCRUM-37–39 and SCRUM-55 Done, epic SCRUM-13 still In Progress before reconciliation |
-| M4 – Tasks | Assignment and child completion | Parent-to-child E2E flow merged; tasks SCRUM-40–42 Done, epic SCRUM-14 still In Progress before reconciliation |
+| M1 – Login and roles | Functional and under regression review | Backend/frontend and CI implemented; related Jira tasks SCRUM-31–33 and epic SCRUM-11 Done after Week 11 board reconciliation |
+| M2 – Specialist links | Functional; revoked access validated | API and E2E flow merged; tasks SCRUM-34–36 and epic SCRUM-12 Done after board reconciliation |
+| M3 – Weekly schedule | Working weekly event calendar | Event and calendar browser flow merged; tasks SCRUM-37–39, SCRUM-55 and epic SCRUM-13 Done after board reconciliation |
+| M4 – Tasks | Assignment and child completion | Parent-to-child E2E flow merged; tasks SCRUM-40–42 and epic SCRUM-14 Done after board reconciliation |
 | M5 – Specialist observations | Dated entries, edit marker, visibility | Jira epic SCRUM-15 Done; browser test combines entry and mock summary; separate final E2E acceptance needed |
 | M6 – Documents | PDF/image upload, list, view/download | Jira epic SCRUM-16 Done; backend test coverage exists; **dedicated Playwright E2E test not yet present** |
 | M7 – Statistics | Selected-week totals and per-area | Jira epic SCRUM-17 Done; backend tests exist; **dedicated Playwright E2E test not yet present** |
