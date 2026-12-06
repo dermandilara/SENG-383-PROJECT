@@ -94,7 +94,7 @@ The Jira board has one sprint per academic week, which is more detailed than the
 
 **CI:** The merged main commit passed backend Jest/Supertest, frontend Vitest, production build and Playwright Chromium E2E. Backend Jest enforces >=40% global branch coverage. The SRS critical flows have separate browser tests: login/roles, specialist link/unlink and parent-assigned/child-completed tasks.
 
-**Board evidence:** A real Jira Sprint 4/Sprint 5 screenshot was captured and supplied by a team member on 2026-11-28. The screenshot is **not yet stored in the repository**. Save the unmodified source image at `docs/img/jira-v02.png`; do not fabricate a screenshot. The captured board displayed SCRUM-28 and SCRUM-52 as To Do and Sprint 5 with no assigned tasks at that moment.
+**Board evidence:** A real Jira Sprint 4/Sprint 5 screenshot was captured and supplied by a team member on 2026-11-28. The authentic Week 9/10 screenshot is stored in the repository as `docs/img/jira-v02.png`; do not fabricate a screenshot. The captured board displayed SCRUM-28 and SCRUM-52 as To Do and Sprint 5 with no assigned tasks at that moment.
 
 | Module | Verified progress |
 |---|---|
@@ -102,24 +102,55 @@ The Jira board has one sprint per academic week, which is more detailed than the
 | M5 | Specialist dated observations / edited marker merged and tested |
 | M6 | Protected PDF/image upload, list, view and download merged and tested |
 | M7 | Monday–Sunday task completion overall and per-area merged and tested |
-| M8 | Role-aware AI summary and feedback, mock mode and optional provider adapter merged and tested; **live provider call not yet verified** |
+| M8 | Role-aware AI summary and feedback, mock mode and optional provider adapter merged and tested; live Gemini response subsequently verified by the team (synthetic data) |
 | v0.2 | Published, CI successful, reviewed PR merged |
 
 **M7 calculation rule:** Include tasks due from selected Monday inclusive to next Monday exclusive, report completion counts and percentage (2 decimal places) overall and per development area; no-task week returns 0% with explicit empty message.
 
-**Open items:** Attach the authentic Jira image to docs/img; validate Gemini API with a server-side credential and a real successful response before claiming live AI is operational. Do not put provider tokens into GitHub source or public documents.
+**Resolved since the snapshot:** The screenshot was committed to docs/img; the team reported a successful synthetic-only live Gemini response, and PR #11 merged with CI passing. Previously exposed Gemini credentials must be revoked/rotated. Do not put provider tokens into GitHub source or public documents.
 
 **Process deviations:** Week 10 code was reviewed in one consolidated PR. External SENG 440 meetings were cancelled by course update; internal review and automated tests were retained.
 
-## PMP-5. Progress Review: Final (v1.0)
+## PMP-5. Progress Review: Final Preparation (Week 11, December 7–13, 2026)
 
-**Jira board screenshot:** To be added in `docs/img/`.
+**Status:** Week 11 preparation draft started on **2026-12-06** (ahead of the planned week). This is a **progress review and readiness plan**, **not** a claim that v1.0, final acceptance, the final report, or the instructor demo already happened. The course's main assignment requires PMP section 5 in Week 11 and final v1.0/report/60% branch coverage/M1–M8 E2E/PMP-6 in Week 12. The workflow guide refers to PMP-5 as a final evaluation review; this section is a Week 11 baseline to be updated with actual Week 11 evidence. The main assignment takes precedence where timelines differ.
 
-| Epic | Planned for this point | Status |
+### Evidence-based progress snapshot (2026-12-06)
+
+| Scope | Expected by end of Week 11 | Current observed status / remaining work |
 |---|---|---|
-| M1–M8 | v1.0 release | Not started / update during review |
+| M1 – Login and roles | Functional and under regression review | Backend/frontend and CI implemented; related Jira tasks SCRUM-31–33 Done, epic SCRUM-11 still In Progress before board reconciliation |
+| M2 – Specialist links | Functional; revoked access validated | API and E2E flow merged; tasks SCRUM-34–36 Done, epic SCRUM-12 still In Progress before reconciliation |
+| M3 – Weekly schedule | Working weekly event calendar | Event and calendar browser flow merged; tasks SCRUM-37–39 and SCRUM-55 Done, epic SCRUM-13 still In Progress before reconciliation |
+| M4 – Tasks | Assignment and child completion | Parent-to-child E2E flow merged; tasks SCRUM-40–42 Done, epic SCRUM-14 still In Progress before reconciliation |
+| M5 – Specialist observations | Dated entries, edit marker, visibility | Jira epic SCRUM-15 Done; browser test combines entry and mock summary; separate final E2E acceptance needed |
+| M6 – Documents | PDF/image upload, list, view/download | Jira epic SCRUM-16 Done; backend test coverage exists; **dedicated Playwright E2E test not yet present** |
+| M7 – Statistics | Selected-week totals and per-area | Jira epic SCRUM-17 Done; backend tests exist; **dedicated Playwright E2E test not yet present** |
+| M8 – AI weekly summaries | Role prompts, source records and mock for CI, real provider | Gemini adapter PR #11 approved and merged; backend mock HTTP tests pass; user reported successful synthetic-only live Gemini response; Jira SCRUM-18 and SCRUM-52 Done. Final separate parent/specialist browser verification is still planned |
+| Release | Keep v0.2 demonstrable; plan v1.0 | [v0.2 release published](https://github.com/dermandilara/SENG-383-PROJECT/releases/tag/v0.2); **v1.0 not released** |
+| Quality | Preserve working CI; plan >=60% branch coverage | Main [Actions](https://github.com/dermandilara/SENG-383-PROJECT/actions) successful; Jest currently **enforces 40%**, not yet 60%; no verified measured 60% claim |
+| Documentation | Draft PMP-5, final report structure, rehearsal | Week 11 docs prepared for review; final report/demo are **not yet delivered** |
 
-**Changes to the plan (if any):** To be updated.
+### Jira board evidence
+
+- **Board:** https://hexagon-seng383.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog
+- **Week 11 authentic screenshot:** **PENDING**. Capture an unmodified, authenticated screenshot during the Week 11 review (December 7–13), with Sprint 6 and relevant task statuses visible. Commit it to `docs/img/jira-week11.png` through a peer-reviewed PR, and replace this placeholder with a relative image link. A Week 10 screenshot is not Week 11 evidence.
+- **Previous v0.2 screenshot:** `docs/img/jira-v02.png` exists in main, and is historical Week 9/10 evidence only.
+
+### Scope, schedule and plan adjustments
+
+1. **Original plan:** Sprint 6 / Week 11, December 7–13, 2026: finalize planning and PMP-5; Sprint 7 / Week 12, December 14–20: v1.0, report, >=60% branch coverage, full M1–M8 Playwright coverage and PMP-6; Sprint 8 / Week 13: presentation (group-specific schedule confirmed with instructor).
+2. **Technical change:** The team migrated from retired GitHub Models to Gemini, preserving one backend AI adapter and mandatory deterministic mock. A real synthetic-data Gemini response was reported; do not expose the API key in code, issue comments or screenshots. Any previously exposed API key must be revoked/rotated.
+3. **Review practices:** Changes require Jira-keyed branches/commits, teammate PR review, CI success and then Jira Done. External SENG 440 meetings were cancelled by a course update communicated by the student team; normal internal collaboration continues.
+4. **Remaining risks:** Dedicated M6/M7 E2E scenarios, independent M5/M8 E2E acceptance, 60% branch threshold, final report/AI assistance declaration, clean-install README walkthrough, Week 11 board screenshot, final peer review, and instructor presentation evidence.
+
+### Review and week-end acceptance
+
+- **PMP-5 PR review:** pending team approval and merge; this draft is not marked accepted until then.
+- **Week 11 board screenshot:** pending authentic capture.
+- **Sprint review outcomes:** fill with real observations at end of Week 11; no invented meeting or peer-review notes.
+- **Preparation checklist:** [Week 11 final readiness plan](WEEK11_FINAL_PREP.md).
+- **Final report working draft:** [Final report draft](FINAL_REPORT_DRAFT.md), to be completed with measured data, actual individual contributions, and final results in Week 12.
 
 ## PMP-6. Retrospective
 
@@ -127,4 +158,4 @@ The Jira board has one sprint per academic week, which is more detailed than the
 - **What we would do differently:** To be recorded at final evaluation.
 
 
-**Provider note (2026-11-28):** GitHub Models was retired 2026-07-30. SCRUM-52 proposes Gemini API as the supported live provider in a separate reviewed PR. The existing mock tests are not proof of a real external API response; this requires a team member's private Gemini key and explicit verification. See README's local verification command.
+**Provider note (2026-11-28):** GitHub Models was retired 2026-07-30. SCRUM-52 Gemini migration was reviewed and merged as PR #11; the team subsequently reported a real Gemini response using synthetic input. CI mock tests are separate from this live evidence. Any shared API key must be revoked/rotated. See README's local verification command.
