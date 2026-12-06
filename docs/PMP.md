@@ -146,7 +146,7 @@ The Jira board has one sprint per academic week, which is more detailed than the
 
 ### Review and week-end acceptance
 
-- **PMP-5 PR review:** pending team approval and merge; this draft is not marked accepted until then.
+- **PMP-5 initial draft review:** PR [#12](https://github.com/dermandilara/SENG-383-PROJECT/pull/12) was approved by Dilara and merged into `main` on **2026-12-06**; backend/frontend/Playwright workflows succeeded. The draft is reviewed and merged, but the actual Week 11 screenshot and end-of-week evidence remain pending.
 - **Week 11 board screenshot:** pending authentic capture.
 - **Sprint review outcomes:** fill with real observations at end of Week 11; no invented meeting or peer-review notes.
 - **Preparation checklist:** [Week 11 final readiness plan](WEEK11_FINAL_PREP.md).
