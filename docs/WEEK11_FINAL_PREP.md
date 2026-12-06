@@ -1,0 +1,58 @@
+# Week 11 — PMP-5 and Final Release Readiness (December 7–13, 2026)
+
+**Team:** Hexagon. **Owner of Jira SCRUM-29:** Samet Coşkun.  
+**Status (prepared December 6):** planning material for Week 11, not proof of execution.  
+**Authoritative source:** SENG 383 Term Project Assignment, deliverables table and section 6. Where the Project Workflow Guide uses a different intermediate timeline, follow the assignment.
+
+## Deliverable boundaries
+
+- **Week 11, Sunday December 13, 23:59:** update and push **PMP section 5** under `docs/PMP.md` through a reviewed PR. Include a **genuine Week 11 Jira board screenshot**, actual progress of M1–M8, deviations and risks, and align Jira with GitHub.
+- **Week 12, Sunday December 20, 23:59:** **v1.0 release**, final report (with AI-assisted coding declaration), **measured global branch coverage >=60%**, **Playwright E2E test for every M1–M8**, **PMP-6 retrospective**, and final peer review. The assignment also places a Group 2 presentation/demo in Week 12 and Group 1 in Week 13; verify your assigned group.
+- **Submission channel:** source, documents and releases go to the team GitHub repository (not a new Week 11 WebOnline upload). The workflow guide separately mentions the final report/demo video link on WebOnline during final evaluation; verify the current assignment page before uploading.
+- **Cancelled:** separate SENG 440 team meetings; continue ordinary internal reviews and CI. Do not fabricate external meeting notes.
+
+## Week 11 action plan (only tick with actual evidence)
+
+- [ ] Verify Sprint 6 (Dec 7–13) is correctly populated, assigned to one owner per task, and statuses reflect merged work. Move SCRUM-29 into Sprint 6 if it is not already there; plan Week 12 work in Sprint 7.
+- [ ] Capture a genuine **current Week 11 screenshot** from the authenticated Jira board while Sprint 6 and related ticket statuses are visible; commit to `docs/img/jira-week11.png` and link it in PMP-5. Never recycle the Week 10 screenshot as new evidence.
+- [ ] Reconcile M1–M4 epic statuses with Done child tasks and actual releases. Verify outstanding PMP-3 / SCRUM-56 evidence before changing those issues; do not assert an instructor checkpoint passed without proof.
+- [ ] Review and merge this PMP-5 preparation PR with a teammate and passing CI. Update `docs/PMP.md` with actual Week 11 observations and screenshot at the end of the week, then mark SCRUM-29 and PMP-5 Done after acceptance.
+- [ ] Rehearse **clean README setup** on a fresh ZIP/clone: Node 20+, `cd backend && npm install && npm run seed && npm start`; second terminal `cd frontend && npm install && npm run dev`. On Windows PowerShell, use `npm.cmd` when `npm.ps1` is blocked. Use synthetic demo accounts only.
+- [ ] Prepare a final live demo with M1–M8, failure cases, role boundaries, and no real child data. Mark every demo step passed only after observing it.
+- [ ] Prepare final report contents with real results, architecture, testing, limitations, contributions and clear declaration of AI tool usage. Final release and final report are **Week 12** deliverables.
+- [ ] Revoke/rotate the previously exposed Gemini API key. Store any new key in a backend-only local environment; do not include it in screen captures, GitHub, Jira or the report.
+
+## Current verification matrix and Week 12 E2E gap
+
+| Module | Existing evidence | Next Week 12 action |
+|---|---|---|
+| M1 | `e2e/week10.spec.cjs`: role-specific login / child screens | Keep independent M1 test passing |
+| M2 | `e2e/week10.spec.cjs`: link and unlink; API checks in unit/API suites | Ensure unlinked API access explicitly rejected in final E2E |
+| M3 | `e2e/m1-m4.spec.cjs`: seven-day weekly schedule and specialist event | Keep as independent M3 flow |
+| M4 | `e2e/week10.spec.cjs`: parent assigns, child marks done | Keep as independent M4 flow |
+| M5 | `e2e/week10.spec.cjs`: specialist adds observation, but combined with M8 summary | Add distinct M5 E2E for edit marker and child exclusion |
+| M6 | Backend tests cover protected file upload and download | **Add independent Playwright upload/list/preview/download and child exclusion** |
+| M7 | Backend tests cover statistics calculations | **Add independent Playwright selected-week overall/by-area percentages** |
+| M8 | `e2e/week10.spec.cjs`: specialist sourced summary in mock mode; separate Gemini provider tests | **Add independent parent/specialist M8 E2E** with visible AI-generated label/source links/feedback; keep live API out of CI |
+
+**Coverage:** `backend/jest.config.cjs` currently requires 40% **global branch** coverage. This verifies the Week 10 gate only. Measure actual numbers from `npm test` and build new regression tests until >=60%, then update Jest's threshold to 60 and check CI. Do not change threshold without reaching it.
+
+## Review notes and follow-up evidence
+
+- Actual GitHub v0.2: https://github.com/dermandilara/SENG-383-PROJECT/releases/tag/v0.2
+- GitHub Actions: https://github.com/dermandilara/SENG-383-PROJECT/actions
+- Jira board: https://hexagon-seng383.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog
+- PMP-5 final screenshot: **pending**, expected `docs/img/jira-week11.png`.
+- Week 11 checkpoint summary and participant-verified retrospective observations: **pending review**. Record only what actually happened.
+
+## Week 12 demo sequence (rehearsal only)
+
+1. Start fresh backend/frontend, verify `/api/health`, and log in as synthetic parent (M1).
+2. Parent links then unlinks a registered specialist; show revoked access is denied (M2).
+3. Create an event and show correct Monday–Sunday view (M3).
+4. Parent assigns task; child completes it; assigner views status (M4).
+5. Linked specialist adds and edits dated observation; child has no access (M5).
+6. Upload/view/download synthetic PDF or image; verify child cannot access (M6).
+7. Select known week and compare overall/by-area completed counts (M7).
+8. Generate parent and specialist mock summaries with clear AI label, source links and feedback; optionally demonstrate **live Gemini only with a safe, private server key**, not a secret shown on screen (M8).
+9. Show v1.0 release, coverage report >=60%, M1–M8 E2E checks, final report and retrospective **after they actually exist**.
