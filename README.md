@@ -106,4 +106,12 @@ API: `GET/POST /api/children/:childId/observations`, `PATCH /api/observations/:i
 
 **Live Gemini verification, on Windows PowerShell:** Obtain a key via [Google AI Studio](https://aistudio.google.com/apikey). In a local terminal in the `backend` directory, set `$env:AI_MODE='gemini'`, then `$env:GEMINI_API_KEY=Read-Host 'Gemini API key'`. Run `node src/checkGemini.js` to send *synthetic-only* data and print the actual AI response. The key is neither printed nor stored by the script. A successful output is the evidence needed for the live-provider Jira ticket. If the provider returns HTTP 403 or 404, verify key permissions, model access and `GEMINI_MODEL`; do not claim success until a real response is received.
 
-**Acceptance:** Run `cd backend && npm test` and read the branch coverage in the printed report; target >=40%. Run `cd frontend && npm test && npm run build`; run Playwright on a seeded local app for the 3 critical flows. PR review, CI and the v0.2 release are complete. The real dated Jira board screenshot supplied in the conversation still needs to be uploaded to `docs/img/jira-v02.png` (do not fabricate it). Live Gemini API success remains unverified.
+**Acceptance:** Run `cd backend && npm test` and read the branch coverage in the printed report; target >=40%. Run `cd frontend && npm test && npm run build`; run Playwright on a seeded local app for the 3 critical flows. PR review, CI and the v0.2 release are complete. The actual Jira v0.2 screenshot is in `docs/img/jira-v02.png`. A member reported a successful Gemini live response with synthetic data. The shared API key must be revoked/rotated before final acceptance.
+
+## Week 11 — PMP-5 and final readiness
+
+- [PMP-5 factual progress review](docs/PMP.md#pmp-5-progress-review-final-preparation-week-11-december-713-2026)
+- [Week 11 final readiness / Week 12 gap analysis](docs/WEEK11_FINAL_PREP.md)
+- [Final report working draft (not yet a final report)](docs/FINAL_REPORT_DRAFT.md)
+
+Week 11 requires PMP-5 via a reviewed GitHub PR and a genuine Week 11 Jira board screenshot. The v1.0 release, measured branch coverage >=60%, independent M1–M8 E2E tests, final report and PMP-6 are Week 12 deliverables and must not be claimed complete prematurely. Rotate any previously exposed Gemini API keys.
