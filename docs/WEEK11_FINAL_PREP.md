@@ -1,7 +1,7 @@
 # Week 11 — PMP-5 and Final Release Readiness (December 7–13, 2026)
 
 **Team:** Hexagon. **Owner of Jira SCRUM-29:** Samet Coşkun.  
-**Status (prepared December 6):** planning material for Week 11, not proof of execution.  
+**Status (prepared December 6; PR #12 merged that day):** initial Week 11 documentation and plan reviewed. Actual Week 11 screenshot and week-end observations remain outstanding; this file is not evidence those steps happened.  
 **Authoritative source:** SENG 383 Term Project Assignment, deliverables table and section 6. Where the Project Workflow Guide uses a different intermediate timeline, follow the assignment.
 
 ## Deliverable boundaries
@@ -15,11 +15,11 @@
 
 - [ ] Verify Sprint 6 (Dec 7–13) is correctly populated, assigned to one owner per task, and statuses reflect merged work. Move SCRUM-29 into Sprint 6 if it is not already there; plan Week 12 work in Sprint 7.
 - [ ] Capture a genuine **current Week 11 screenshot** from the authenticated Jira board while Sprint 6 and related ticket statuses are visible; commit to `docs/img/jira-week11.png` and link it in PMP-5. Never recycle the Week 10 screenshot as new evidence.
-- [ ] Reconcile M1–M4 epic statuses with Done child tasks and actual releases. Verify outstanding PMP-3 / SCRUM-56 evidence before changing those issues; do not assert an instructor checkpoint passed without proof.
-- [ ] Review and merge this PMP-5 preparation PR with a teammate and passing CI. Update `docs/PMP.md` with actual Week 11 observations and screenshot at the end of the week, then mark SCRUM-29 and PMP-5 Done after acceptance.
+- [x] Reconciled M1–M4 epics to Done in Jira on 2026-12-06 based on completed child tasks and shipped v0.1/v0.2. **Still pending:** independent evidence for PMP-3 and SCRUM-56; do not assert an instructor checkpoint passed without proof.
+- [x] PMP-5 preparation [PR #12](https://github.com/dermandilara/SENG-383-PROJECT/pull/12) approved by Dilara and merged on 2026-12-06 with backend/frontend/Playwright CI passing. **Still pending:** actual Week 11 review observations and screenshot; mark SCRUM-29 and PMP-5 Done only after final evidence and accepted follow-up merge.
 - [ ] Rehearse **clean README setup** on a fresh ZIP/clone: Node 20+, `cd backend && npm install && npm run seed && npm start`; second terminal `cd frontend && npm install && npm run dev`. On Windows PowerShell, use `npm.cmd` when `npm.ps1` is blocked. Use synthetic demo accounts only.
 - [ ] Prepare a final live demo with M1–M8, failure cases, role boundaries, and no real child data. Mark every demo step passed only after observing it.
-- [ ] Prepare final report contents with real results, architecture, testing, limitations, contributions and clear declaration of AI tool usage. Final release and final report are **Week 12** deliverables.
+- [x] Created [final report working draft](FINAL_REPORT_DRAFT.md) with architecture, testing, limitations, contributions and AI-assistance declaration placeholders. **Still pending:** verified actual metrics, individual contributions, final results and approval for Week 12; this draft is not the completed final report.
 - [ ] Revoke/rotate the previously exposed Gemini API key. Store any new key in a backend-only local environment; do not include it in screen captures, GitHub, Jira or the report.
 
 ## Current verification matrix and Week 12 E2E gap
