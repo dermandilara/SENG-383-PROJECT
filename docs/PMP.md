@@ -144,6 +144,14 @@ The Jira board has one sprint per academic week, which is more detailed than the
 3. **Review practices:** Changes require Jira-keyed branches/commits, teammate PR review, CI success and then Jira Done. External SENG 440 meetings were cancelled by a course update communicated by the student team; normal internal collaboration continues.
 4. **Remaining risks:** Dedicated M6/M7 E2E scenarios, independent M5/M8 E2E acceptance, 60% branch threshold, final report/AI assistance declaration, clean-install README walkthrough, Week 11 board screenshot, final peer review, and instructor presentation evidence.
 
+### Week 11 interim evidence check (2026-12-11; screenshot still pending)
+
+- GitHub PR #12 and PR #13 were approved by Dilara and merged into main. No active open PRs were found at the start of the 2026-12-11 review; recent main backend, frontend, build and Playwright CI completed successfully.
+- Jira **SCRUM-29** is in **Sprint 6 – Final Prep** and remains In Progress; epic **SCRUM-9** remains In Progress. Jira **SCRUM-30** is in **Sprint 7 – Final v1.0** for next week. M1–M8 epics are Done based on the shipped features and recorded work, but final independent M1–M8 end-to-end acceptance is still a Week 12 deliverable.
+- The board's legacy **Sprint 0** remains marked active, even though its dates have passed, while Sprint 6 is still classified as future. This is a **workflow administration discrepancy**, not evidence that the Week 11 sprint was actually started. Do not close/start past sprints or assert meetings without confirming with the team.
+- A [local run and eight-module walkthrough](LOCAL_DEMO_GUIDE.md) was prepared for the team. **Actual fresh-computer execution and classroom rehearsal must be verified by a teammate**, not presumed from CI.
+- Genuine Sprint 6 screenshot and a factual end-of-week review summary are still pending. No screenshot is simulated or recycled.
+
 ### Review and week-end acceptance
 
 - **PMP-5 initial draft review:** PR [#12](https://github.com/dermandilara/SENG-383-PROJECT/pull/12) was approved by Dilara and merged into `main` on **2026-12-06**; backend/frontend/Playwright workflows succeeded. The draft is reviewed and merged, but the actual Week 11 screenshot and end-of-week evidence remain pending.
