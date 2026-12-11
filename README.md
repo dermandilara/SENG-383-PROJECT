@@ -62,7 +62,7 @@ After `npm run seed`, all these fictional accounts use password `DemoPass123!` (
 - `GET/POST /api/children/:childId/events`: M3 weekly events
 - `GET/POST /api/children/:childId/tasks`, `PATCH /api/tasks/:taskId/done`: M4 tasks
 
-M1–M4 were published in v0.1; M5–M8 were merged through reviewed PR #9 and published in v0.2. Live Gemini access is configurable but has not been tested with a real credential.
+M1–M4 were published in v0.1; M5–M8 were merged through reviewed PR #9 and published in v0.2. Live Gemini access is configurable. A team member reported a successful synthetic-data live Gemini response in Week 10; credentials must be rotated after accidental disclosure.
 
 ## Tests
 
@@ -115,3 +115,8 @@ API: `GET/POST /api/children/:childId/observations`, `PATCH /api/observations/:i
 - [Final report working draft (not yet a final report)](docs/FINAL_REPORT_DRAFT.md)
 
 Week 11 requires PMP-5 via a reviewed GitHub PR and a genuine Week 11 Jira board screenshot. The v1.0 release, measured branch coverage >=60%, independent M1–M8 E2E tests, final report and PMP-6 are Week 12 deliverables and must not be claimed complete prematurely. Rotate any previously exposed Gemini API keys.
+
+
+### Demo rehearsal and Windows quick start
+
+Follow [docs/LOCAL_DEMO_GUIDE.md](docs/LOCAL_DEMO_GUIDE.md) for the latest main ZIP, two PowerShell terminals, demo accounts and M1–M8 walkthrough. Use the latest `main` source rather than the historical v0.2 release tag if you need the Gemini migration. The printable Turkish PDF was shared separately with the team.
