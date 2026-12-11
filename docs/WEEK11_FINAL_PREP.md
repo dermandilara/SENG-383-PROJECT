@@ -13,12 +13,12 @@
 
 ## Week 11 action plan (only tick with actual evidence)
 
-- [ ] Verify Sprint 6 (Dec 7–13) is correctly populated, assigned to one owner per task, and statuses reflect merged work. Move SCRUM-29 into Sprint 6 if it is not already there; plan Week 12 work in Sprint 7.
+- [x] Verified SCRUM-29 (assigned to Samet, In Progress) appears in Sprint 6 (Dec 7–13), and SCRUM-30 (assigned to Dilara) appears in Sprint 7 (Dec 14–20). **Administrative discrepancy:** Jira still marks legacy Sprint 0 active and Sprint 6 future; actual Sprint 6 start/closure must be coordinated with the team, not assumed.
 - [ ] Capture a genuine **current Week 11 screenshot** from the authenticated Jira board while Sprint 6 and related ticket statuses are visible; commit to `docs/img/jira-week11.png` and link it in PMP-5. Never recycle the Week 10 screenshot as new evidence.
 - [x] Reconciled M1–M4 epics to Done in Jira on 2026-12-06 based on completed child tasks and shipped v0.1/v0.2. **Still pending:** independent evidence for PMP-3 and SCRUM-56; do not assert an instructor checkpoint passed without proof.
 - [x] PMP-5 preparation [PR #12](https://github.com/dermandilara/SENG-383-PROJECT/pull/12) approved by Dilara and merged on 2026-12-06 with backend/frontend/Playwright CI passing. **Still pending:** actual Week 11 review observations and screenshot; mark SCRUM-29 and PMP-5 Done only after final evidence and accepted follow-up merge.
-- [ ] Rehearse **clean README setup** on a fresh ZIP/clone: Node 20+, `cd backend && npm install && npm run seed && npm start`; second terminal `cd frontend && npm install && npm run dev`. On Windows PowerShell, use `npm.cmd` when `npm.ps1` is blocked. Use synthetic demo accounts only.
-- [ ] Prepare a final live demo with M1–M8, failure cases, role boundaries, and no real child data. Mark every demo step passed only after observing it.
+- [ ] Run the prepared [clean-install Windows commands and troubleshoot guide](LOCAL_DEMO_GUIDE.md) on a fresh ZIP/clone with Node 20+; local execution has not been confirmed in this review. On Windows use `npm.cmd` when needed and synthetic demo accounts only.
+- [x] Prepared [M1–M8 local demonstration guide](LOCAL_DEMO_GUIDE.md) and shared a printable Turkish PDF. **Not yet verified:** running all eight modules on a clean teammate computer; mark rehearsal passes only after observing them.
 - [x] Created [final report working draft](FINAL_REPORT_DRAFT.md) with architecture, testing, limitations, contributions and AI-assistance declaration placeholders. **Still pending:** verified actual metrics, individual contributions, final results and approval for Week 12; this draft is not the completed final report.
 - [ ] Revoke/rotate the previously exposed Gemini API key. Store any new key in a backend-only local environment; do not include it in screen captures, GitHub, Jira or the report.
 
@@ -42,7 +42,7 @@
 - Actual GitHub v0.2: https://github.com/dermandilara/SENG-383-PROJECT/releases/tag/v0.2
 - GitHub Actions: https://github.com/dermandilara/SENG-383-PROJECT/actions
 - Jira board: https://hexagon-seng383.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog
-- PMP-5 final screenshot: **pending**, expected `docs/img/jira-week11.png`.
+- PMP-5 final screenshot: **pending**, expected `docs/img/jira-week11.png`. Interim Jira and CI status was recorded in PMP-5 on 2026-12-11; final screenshot and team-confirmed week-end outcomes remain outstanding.
 - Week 11 checkpoint summary and participant-verified retrospective observations: **pending review**. Record only what actually happened.
 
 ## Week 12 demo sequence (rehearsal only)
