@@ -61,15 +61,21 @@ Details, ER model and sequence diagrams: [SDD](SDD.md).
 
 ### Individual contributions
 
-Facts from GitHub and Jira on 2026-12-20, before the v1.0 pull request. Commit counts do not show pair programming, reviews, testing or documentation done outside Git, so **each member must confirm or correct their own row**.
+Facts from GitHub and Jira on 2026-12-20, before the v1.0 pull request. Commit counts do not show pair programming, reviews, testing or documentation done outside Git, so each member's own statement follows the table.
 
-| Member | Jira (epics / tasks assigned) | Git (non-merge commits, all branches) | Pull requests | Own statement |
-|---|---|---|---|---|
-| Samet Coşkun | M1, M4, M7 / 12 tasks | 58 commits, +2,732 / −206 lines | Opened PRs #1–#14 | **TO-CONFIRM** |
-| Derman Dilara Arslan | M3, M6 / 13 tasks | 2 commits (repository setup, CI template) | Reviewed and merged 12 PRs | **TO-CONFIRM** |
-| Emre Güven | M2, M5, M8 / 12 tasks | 1 commit (README) before v1.0 | v1.0 PR: E2E specs, regression tests, coverage gates, calendar fix, final docs | **TO-CONFIRM** |
+| Member | Jira (epics / tasks assigned) | Git (non-merge commits, all branches) | Pull requests |
+|---|---|---|---|
+| Samet Coşkun | M1, M4, M7 / 12 tasks | 58 commits, +2,732 / −206 lines | Opened PRs #1–#14 |
+| Derman Dilara Arslan | M3, M6 / 13 tasks | 2 commits (repository setup, CI template) | Approved 13 and merged 13 of the 15 PRs, including v1.0 |
+| Emre Güven | M2, M5, M8 / 12 tasks | 1 commit (README) before v1.0 | v1.0 PR #15: E2E specs, regression tests, coverage gates, calendar fix, final docs |
 
-PR #4 was merged without a recorded review; all other merged PRs had a teammate approval.
+PR #4 and PR #14 were merged without a recorded review; the other 13 merged PRs had a teammate approval.
+
+#### Own statements
+
+- **Samet Coşkun:** I owned the M1, M4 and M7 epics. In PMP-1 I built the local walking skeleton and the README (SCRUM-22), and in PMP-2 I prepared and maintained the SDD (SCRUM-25). I also created all 51 work items on the Jira board. Beyond my own modules, I implemented most of the application code and documentation: the walking skeleton and CI (Oct 25), the SDD, help with the SRS and M1–M4 (Nov 7–14), M5–M8 and the Gemini migration (Nov 28), and the Week 11 demo guide and final-report draft (Dec 6–11). I opened PRs #1–#14.
+- **Derman Dilara Arslan:** I owned the M3 and M6 epics. In PMP-1 I created the GitHub repository and the first CI workflow (Oct 17), verified the Jira setup and documented the team roles (SCRUM-20). In PMP-2 I prepared and maintained the SRS (SCRUM-24); Samet helped with it and committed the SRS files to the repository. I was the team's main reviewer: I approved 13 of the 15 pull requests and merged 13 of them, including the v1.0 PR. I also owned SCRUM-30 (PMP-6).
+- **Emre Güven:** I owned the M2, M5 and M8 epics. In PMP-1 I connected the team's GitHub repository to Jira (SCRUM-21), and in PMP-2 I refined the backlog, assigned task owners and planned the sprints (SCRUM-23). Before v1.0 my own Git contribution was limited to the README; the M2, M5 and M8 code in the repository was committed from Samet's account. In Week 12 I prepared the v1.0 release (PR #15): one E2E spec per module (M1–M8), backend regression tests, frontend component tests, 60% coverage gates, the calendar time-zone fix, the final report, the release notes and the PMP-6 draft. I also cleaned up the Jira board and published the v1.0 GitHub release.
 
 ## 5. Testing and quality
 
@@ -106,7 +112,7 @@ The summary uses only authorized synthetic records from the selected week, is la
 
 ## 7. Project management
 
-- Plan, progress reviews and retrospective: [PMP.md](PMP.md). 55 Jira work items; 34 of 37 implementation and PMP tasks Done on 2026-12-20; all M1–M8 epics Done.
+- Plan, progress reviews and retrospective: [PMP.md](PMP.md). 51 Jira work items after four empty template items were removed; all 51 Done on 2026-12-20, including every M1–M8 and PMP epic. Sprint 0 was closed on 2026-12-20.
 - Branches and commit messages use Jira keys (57 of 61 non-merge commits before v1.0).
 - External SENG 440 test-team meetings were cancelled by a course update; internal PR review and CI continued.
 
@@ -115,7 +121,7 @@ The summary uses only authorized synthetic records from the selected week, is la
 - **Provider retirement:** GitHub Models was retired on 2026-07-30; the team moved to Gemini behind the same adapter and kept the mock for CI.
 - **ZIP vs Git installs:** downloading ZIPs caused confusion about updates; the local demo guide now documents both routes.
 - **Late E2E coverage:** M6 and M7 had no browser tests until v1.0. Writing one spec per module earlier would have caught the calendar time-zone issue sooner.
-- **Jira hygiene:** see PMP-6. Sprints were planned but not started or closed in Jira, so burndown and velocity reports are empty.
+- **Jira hygiene:** see PMP-6. Sprint 0 stayed active from 18 October until it was closed on 20 December, and Sprints 1–8 were planned but never started in Jira, so burndown and velocity reports are empty.
 - **TO-CONFIRM:** each member's own lessons.
 
 ## 9. Final hand-in checklist
@@ -123,9 +129,10 @@ The summary uses only authorized synthetic records from the selected week, is la
 - [x] Independent passing E2E for M1, M2, M3, M4, M5, M6, M7 and M8 (local run, 2026-12-20).
 - [x] Measured ≥60% global branch coverage (backend 93.06%, frontend 92.18%) with CI gates set to 60%.
 - [x] Clean macOS install from README with synthetic accounts.
-- [ ] v1.0 PR reviewed by a teammate, merged, CI green.
-- [ ] `v1.0` tag and GitHub release on `main`.
+- [x] v1.0 PR reviewed by a teammate, merged, CI green (PR #15 approved and merged by Derman Dilara Arslan on 2026-12-20; CI green on `main` at 792b322).
+- [x] `v1.0` tag and GitHub release on `main` (published 2026-12-20).
 - [ ] PMP-6 retrospective confirmed by all three members; Week 11/12 Jira screenshot added.
-- [ ] TO-CONFIRM rows in sections 4, 5 and 6 completed by each member.
+- [x] Own statements in section 4.
+- [ ] Remaining TO-CONFIRM items: Windows install (section 5), AI declarations (section 6), lessons learned (section 8).
 - [ ] Gemini key rotated.
 - [ ] Demo / presentation in the group's assigned slot (Sprint 8, Dec 21–27).

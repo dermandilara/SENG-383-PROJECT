@@ -168,13 +168,14 @@ Recorded 2026-12-20 on branch `SCRUM-29-week12-v1-final` (Jira SCRUM-29), prepar
 |---|---|---|
 | Playwright E2E for every module M1–M8 | Done locally: 19 tests in 9 specs, all passing on a fresh and a reused database | `e2e/m1-…` to `e2e/m8-…spec.cjs` |
 | Measured branch coverage ≥60% | Backend 93.06%, frontend 92.18%; both suites now fail below 60% | `backend/jest.config.cjs`, `frontend/vite.config.js` |
-| v1.0 release | Release candidate; tag after teammate review, merge and green CI | [RELEASE_NOTES_v1.0.md](RELEASE_NOTES_v1.0.md) |
-| Final report | Written with measured data; members' own statements marked TO-CONFIRM | [FINAL_REPORT.md](FINAL_REPORT.md) |
+| v1.0 release | Done: PR #15 approved and merged by Derman Dilara Arslan; tag `v1.0` and GitHub release on `main` (792b322) | [RELEASE_NOTES_v1.0.md](RELEASE_NOTES_v1.0.md), [v1.0 release](https://github.com/dermandilara/SENG-383-PROJECT/releases/tag/v1.0) |
+| Final report | Written with measured data and members' own statements; Windows install, AI declarations and lessons still TO-CONFIRM | [FINAL_REPORT.md](FINAL_REPORT.md) |
 | PMP-6 retrospective | Evidence-based draft below; needs confirmation by all three members | SCRUM-30 (owner: Derman Dilara Arslan) |
 | Week 11/12 Jira screenshot | **Pending** authentic capture by a team member | `docs/img/` |
-| v1.0 PR CI result | **Pending** until the PR is opened | GitHub Actions |
+| v1.0 PR CI result | Done: PR #15 passed backend, frontend, build and browser-e2e; `main` green after merge | GitHub Actions |
+| Jira status cleanup | Done 2026-12-20: SCRUM-56 and PMP-3 epic SCRUM-7 moved to Done, four empty template items removed, Sprint 0 closed, all 51 work items Done | Jira SCRUM board |
 
-**Deviation:** Sprint 7 (Dec 14–20) work was concentrated on the last day of the sprint. SCRUM-56 (In Review since Nov 14) and PMP-3 epic SCRUM-7 (In Progress although its only task is Done) still need status cleanup in Jira.
+**Deviation:** Sprint 7 (Dec 14–20) work was concentrated on the last day of the sprint. SCRUM-56 (In Review since Nov 14) and PMP-3 epic SCRUM-7 (In Progress although its only task was Done) were only cleaned up in Jira on 2026-12-20.
 
 ## PMP-6. Retrospective
 
@@ -185,16 +186,16 @@ Recorded 2026-12-20 on branch `SCRUM-29-week12-v1-final` (Jira SCRUM-29), prepar
 - **Traceability between Jira and Git:** 57 of 61 non-merge commits and every feature branch start with a Jira key, so each merged PR can be traced to its task (e.g. SCRUM-43–54 → PR #9).
 - **Clear epic structure:** eight module epics (M1–M8) and six PMP epics, each module split into implement / build UI / test tasks with one owner, gave an even assignment (13 / 12 / 12 tasks).
 - **Done means merged:** tasks were generally moved to Done on the day their PR was merged (25 Oct, 7 Nov, 14 Nov, 28 Nov), matching the team rule in the README.
-- **Review before merge:** 12 of 13 merged PRs had a teammate approval and green CI.
+- **Review before merge:** 13 of 15 merged PRs had a teammate approval and green CI.
 
 ### What we would do differently
 
-- **Run the sprints in Jira.** Sprint 0 has been "active" since 18 October and Sprints 1–8 were never started or completed, so burndown, velocity and sprint reports are empty and the board did not show the current week. Start and close each sprint on its dates.
+- **Run the sprints in Jira.** Sprint 0 stayed "active" from 18 October until 20 December and Sprints 1–8 were never started or completed, so burndown, velocity and sprint reports are empty and the board did not show the current week. Start and close each sprint on its dates.
 - **Estimate work.** No story points were entered (0 on every sprint), so capacity and progress could not be measured.
-- **Keep the board clean.** Template items ("Görev 1–3", "Alt görev 2.1") were left in Sprint 0 and show as overdue; delete them during setup.
+- **Keep the board clean.** Template items ("Görev 1–3", "Alt görev 2.1") were left in Sprint 0 and showed as overdue until they were removed on 20 December; delete them during setup.
 - **Spread the commits.** Almost all code was committed from one account (58 of 61 non-merge commits). Even when work is shared, each member should commit and open PRs for their own tasks so contributions are visible.
 - **Write E2E tests with each module.** Dedicated browser tests for M5–M8 arrived only in v1.0, and that is when the calendar time-zone bug was found.
-- **Never merge without review.** PR #4 was merged with no recorded approval.
+- **Never merge without review.** PR #4 and PR #14 were merged with no recorded approval.
 
 ### Team additions (TO-CONFIRM)
 
