@@ -122,7 +122,9 @@ The summary uses only authorized synthetic records from the selected week, is la
 - **ZIP vs Git installs:** downloading ZIPs caused confusion about updates; the local demo guide now documents both routes.
 - **Late E2E coverage:** M6 and M7 had no browser tests until v1.0. Writing one spec per module earlier would have caught the calendar time-zone issue sooner.
 - **Jira hygiene:** see PMP-6. Sprint 0 stayed active from 18 October until it was closed on 20 December, and Sprints 1–8 were planned but never started in Jira, so burndown and velocity reports are empty.
-- **TO-CONFIRM:** each member's own lessons.
+- **Samet Coşkun (SDD; M1, M4, M7):** Generating the SDD with ChatGPT gave us a complete first version quickly, but it had to be realigned with the real implementation on Nov 7 and again for v0.2 on Nov 28. Next time I would update the design together with each module instead of fixing it afterwards.
+- **Derman Dilara Arslan (SRS; M3, M6):** The time-zone bug in the M3 calendar was only found in v1.0: CI runs in UTC, so an event early on Monday in Türkiye (UTC+3) disappeared without any test failing. Browser tests for M3 in our own time zone, and for M6 from the start, would have found problems much earlier.
+- **Emre Güven (M2, M5, M8):** The v1.0 calendar fix uses the local week, but the M8 summary still groups events by UTC week, so an event early on Monday can appear in the previous week's summary. When a shared rule such as "what is a week" changes, every module that uses it has to be checked together.
 
 ## 9. Final hand-in checklist
 
@@ -131,9 +133,11 @@ The summary uses only authorized synthetic records from the selected week, is la
 - [x] Clean macOS install from README with synthetic accounts.
 - [x] v1.0 PR reviewed by a teammate, merged, CI green (PR #15 approved and merged by Derman Dilara Arslan on 2026-12-20; CI green on `main` at 792b322).
 - [x] `v1.0` tag and GitHub release on `main` (published 2026-12-20).
-- [ ] PMP-6 retrospective confirmed by all three members; Week 11/12 Jira screenshot added.
+- [x] PMP-6 retrospective with each member's own point.
+- [ ] Week 11/12 Jira screenshot added.
 - [x] Own statements in section 4.
 - [x] Declarations of AI assistance in section 6.
-- [ ] Remaining TO-CONFIRM items: Windows install (section 5), lessons learned (section 8).
+- [x] Lessons learned in section 8.
+- [ ] Remaining TO-CONFIRM item: Windows install (section 5).
 - [ ] Gemini key rotated.
 - [ ] Demo / presentation in the group's assigned slot (Sprint 8, Dec 21–27).

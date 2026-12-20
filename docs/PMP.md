@@ -169,8 +169,8 @@ Recorded 2026-12-20 on branch `SCRUM-29-week12-v1-final` (Jira SCRUM-29), prepar
 | Playwright E2E for every module M1–M8 | Done locally: 19 tests in 9 specs, all passing on a fresh and a reused database | `e2e/m1-…` to `e2e/m8-…spec.cjs` |
 | Measured branch coverage ≥60% | Backend 93.06%, frontend 92.18%; both suites now fail below 60% | `backend/jest.config.cjs`, `frontend/vite.config.js` |
 | v1.0 release | Done: PR #15 approved and merged by Derman Dilara Arslan; tag `v1.0` and GitHub release on `main` (792b322) | [RELEASE_NOTES_v1.0.md](RELEASE_NOTES_v1.0.md), [v1.0 release](https://github.com/dermandilara/SENG-383-PROJECT/releases/tag/v1.0) |
-| Final report | Written with measured data, members' own statements and AI declarations; Windows install and lessons still TO-CONFIRM | [FINAL_REPORT.md](FINAL_REPORT.md) |
-| PMP-6 retrospective | Evidence-based draft below; needs confirmation by all three members | SCRUM-30 (owner: Derman Dilara Arslan) |
+| Final report | Written with measured data, members' own statements, AI declarations and lessons; Windows install still TO-CONFIRM | [FINAL_REPORT.md](FINAL_REPORT.md) |
+| PMP-6 retrospective | Done: evidence-based retrospective below with each member's own point | SCRUM-30 (owner: Derman Dilara Arslan) |
 | Week 11/12 Jira screenshot | **Pending** authentic capture by a team member | `docs/img/` |
 | v1.0 PR CI result | Done: PR #15 passed backend, frontend, build and browser-e2e; `main` green after merge | GitHub Actions |
 | Jira status cleanup | Done 2026-12-20: SCRUM-56 and PMP-3 epic SCRUM-7 moved to Done, four empty template items removed, Sprint 0 closed, all 51 work items Done | Jira SCRUM board |
@@ -179,7 +179,7 @@ Recorded 2026-12-20 on branch `SCRUM-29-week12-v1-final` (Jira SCRUM-29), prepar
 
 ## PMP-6. Retrospective
 
-> **Draft prepared 2026-12-20 from Jira and GitHub data.** Each point below is a fact that can be checked on the board or in the repository. The team should discuss it, add their own observations and confirm before SCRUM-30 is marked Done. No meeting is claimed here.
+> **Prepared 2026-12-20 from Jira and GitHub data.** Each point in the first two lists is a fact that can be checked on the board or in the repository; each member added their own point under "Team additions". No meeting is claimed here.
 
 ### What worked well in using Jira
 
@@ -197,11 +197,13 @@ Recorded 2026-12-20 on branch `SCRUM-29-week12-v1-final` (Jira SCRUM-29), prepar
 - **Write E2E tests with each module.** Dedicated browser tests for M5–M8 arrived only in v1.0, and that is when the calendar time-zone bug was found.
 - **Never merge without review.** PR #4 and PR #14 were merged with no recorded approval.
 
-### Team additions (TO-CONFIRM)
+### Team additions
 
-- Samet Coşkun:
-- Derman Dilara Arslan:
-- Emre Güven:
+Each member's point about Jira, related to their own tasks:
+
+- **Samet Coşkun (created the backlog):** Creating the whole backlog up front, with implement, UI and test tasks for every module, made the plan and the Jira keys in our branches clear. I should also have entered story points when creating the items; without them no velocity could be measured.
+- **Derman Dilara Arslan (Jira setup, SCRUM-20; repository owner):** The trial items created on the first day of the Jira setup ("Görev 1–3", "Alt görev 2.1") stayed in Sprint 0 and showed as overdue until December; they should be deleted during setup. As the repository owner I would also turn on branch protection for `main`, because PR #4 and PR #14 were merged without an approval.
+- **Emre Güven (backlog and sprint planning, SCRUM-23; GitHub–Jira link, SCRUM-21):** I planned Sprints 1–8 with dates in Jira, but they were never started, so the board never showed the current week and the burndown reports stayed empty. Planning is not enough: each sprint has to be started and closed on its dates. Connecting GitHub to Jira worked well together with Jira keys in branch and commit names.
 
 
 **Provider note (2026-11-28):** GitHub Models was retired 2026-07-30. SCRUM-52 Gemini migration was reviewed and merged as PR #11; the team subsequently reported a real Gemini response using synthetic input. CI mock tests are separate from this live evidence. Any shared API key must be revoked/rotated. See README's local verification command.
