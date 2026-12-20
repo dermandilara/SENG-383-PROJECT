@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import Week10 from './Week10';
-import { mondayOf, shiftWeek, weekDays, localDateKey } from './weekStart';
+import { mondayOf, shiftWeek, weekDays, localDateKey, weekRangeQuery } from './weekStart';
 
 async function api(path, token, options = {}) {
   const res = await fetch(path, {
@@ -46,7 +46,7 @@ export default function Workspace({ session }) {
     try {
       const base = '/api/children/' + childId;
       const requests = [
-        api(base + '/events?week=' + encodeURIComponent(week), token),
+        api(base + '/events?' + weekRangeQuery(week), token),
         api(base + '/tasks', token)
       ];
       if (role === 'parent') requests.push(api(base + '/specialists', token));
