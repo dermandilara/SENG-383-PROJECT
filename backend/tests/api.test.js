@@ -4,10 +4,10 @@ const { openDatabase } = require('../src/db');
 let db, app;
 beforeEach(() => { db = openDatabase(':memory:'); app = createApp(db); });
 afterEach(() => db.close());
-test('v0.0 health endpoint', async () => {
+test('v1.0 health endpoint', async () => {
   const response = await request(app).get('/api/health');
   expect(response.status).toBe(200);
-  expect(response.body).toEqual({ status: 'ok', version: 'v0.0' });
+  expect(response.body).toEqual({ status: 'ok', version: 'v1.0' });
 });
 test('can create and list a synthetic task in SQLite', async () => {
   const created = await request(app).post('/api/demo-tasks').send({ title: 'Practice reading' });

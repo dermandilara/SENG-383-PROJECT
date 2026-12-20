@@ -11,7 +11,7 @@ function createApp(db = openDatabase()) {
   const app = express();
   app.use(cors({ origin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173' }));
   app.use(express.json({ limit: '5mb' }));
-  app.get('/api/health', (_req, res) => res.json({ status: 'ok', version: 'v0.0' }));
+  app.get('/api/health', (_req, res) => res.json({ status: 'ok', version: 'v1.0' }));
 
   // Public v0.0 synthetic demo only, not the M4 protected task module.
   app.get('/api/demo-tasks', (_req, res) =>

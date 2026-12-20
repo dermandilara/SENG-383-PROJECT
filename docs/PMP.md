@@ -144,18 +144,63 @@ The Jira board has one sprint per academic week, which is more detailed than the
 3. **Review practices:** Changes require Jira-keyed branches/commits, teammate PR review, CI success and then Jira Done. External SENG 440 meetings were cancelled by a course update communicated by the student team; normal internal collaboration continues.
 4. **Remaining risks:** Dedicated M6/M7 E2E scenarios, independent M5/M8 E2E acceptance, 60% branch threshold, final report/AI assistance declaration, clean-install README walkthrough, Week 11 board screenshot, final peer review, and instructor presentation evidence.
 
+### Week 11 interim evidence check (2026-12-11; screenshot still pending)
+
+- GitHub PR #12 and PR #13 were approved by Dilara and merged into main. No active open PRs were found at the start of the 2026-12-11 review; recent main backend, frontend, build and Playwright CI completed successfully.
+- Jira **SCRUM-29** is in **Sprint 6 – Final Prep** and remains In Progress; epic **SCRUM-9** remains In Progress. Jira **SCRUM-30** is in **Sprint 7 – Final v1.0** for next week. M1–M8 epics are Done based on the shipped features and recorded work, but final independent M1–M8 end-to-end acceptance is still a Week 12 deliverable.
+- The board's legacy **Sprint 0** remains marked active, even though its dates have passed, while Sprint 6 is still classified as future. This is a **workflow administration discrepancy**, not evidence that the Week 11 sprint was actually started. Do not close/start past sprints or assert meetings without confirming with the team.
+- A [local run and eight-module walkthrough](LOCAL_DEMO_GUIDE.md) was prepared for the team. **Actual fresh-computer execution and classroom rehearsal must be verified by a teammate**, not presumed from CI.
+- Genuine Sprint 6 screenshot and a factual end-of-week review summary are still pending. No screenshot is simulated or recycled.
+
 ### Review and week-end acceptance
 
 - **PMP-5 initial draft review:** PR [#12](https://github.com/dermandilara/SENG-383-PROJECT/pull/12) was approved by Dilara and merged into `main` on **2026-12-06**; backend/frontend/Playwright workflows succeeded. The draft is reviewed and merged, but the actual Week 11 screenshot and end-of-week evidence remain pending.
 - **Week 11 board screenshot:** pending authentic capture.
 - **Sprint review outcomes:** fill with real observations at end of Week 11; no invented meeting or peer-review notes.
 - **Preparation checklist:** [Week 11 final readiness plan](WEEK11_FINAL_PREP.md).
-- **Final report working draft:** [Final report draft](FINAL_REPORT_DRAFT.md), to be completed with measured data, actual individual contributions, and final results in Week 12.
+- **Final report:** [FINAL_REPORT.md](FINAL_REPORT.md) (renamed from the Week 11 working draft and completed with measured Week 12 data).
+
+## Final release evidence (Week 12, December 14–20, 2026)
+
+Recorded 2026-12-20 on branch `SCRUM-29-week12-v1-final` (Jira SCRUM-29), prepared by Emre Güven.
+
+| Week 12 deliverable | Status on 2026-12-20 | Evidence |
+|---|---|---|
+| Playwright E2E for every module M1–M8 | Done locally: 19 tests in 9 specs, all passing on a fresh and a reused database | `e2e/m1-…` to `e2e/m8-…spec.cjs` |
+| Measured branch coverage ≥60% | Backend 93.06%, frontend 92.18%; both suites now fail below 60% | `backend/jest.config.cjs`, `frontend/vite.config.js` |
+| v1.0 release | Release candidate; tag after teammate review, merge and green CI | [RELEASE_NOTES_v1.0.md](RELEASE_NOTES_v1.0.md) |
+| Final report | Written with measured data; members' own statements marked TO-CONFIRM | [FINAL_REPORT.md](FINAL_REPORT.md) |
+| PMP-6 retrospective | Evidence-based draft below; needs confirmation by all three members | SCRUM-30 (owner: Derman Dilara Arslan) |
+| Week 11/12 Jira screenshot | **Pending** authentic capture by a team member | `docs/img/` |
+| v1.0 PR CI result | **Pending** until the PR is opened | GitHub Actions |
+
+**Deviation:** Sprint 7 (Dec 14–20) work was concentrated on the last day of the sprint. SCRUM-56 (In Review since Nov 14) and PMP-3 epic SCRUM-7 (In Progress although its only task is Done) still need status cleanup in Jira.
 
 ## PMP-6. Retrospective
 
-- **What worked well in using Jira:** To be recorded at final evaluation.
-- **What we would do differently:** To be recorded at final evaluation.
+> **Draft prepared 2026-12-20 from Jira and GitHub data.** Each point below is a fact that can be checked on the board or in the repository. The team should discuss it, add their own observations and confirm before SCRUM-30 is marked Done. No meeting is claimed here.
+
+### What worked well in using Jira
+
+- **Traceability between Jira and Git:** 57 of 61 non-merge commits and every feature branch start with a Jira key, so each merged PR can be traced to its task (e.g. SCRUM-43–54 → PR #9).
+- **Clear epic structure:** eight module epics (M1–M8) and six PMP epics, each module split into implement / build UI / test tasks with one owner, gave an even assignment (13 / 12 / 12 tasks).
+- **Done means merged:** tasks were generally moved to Done on the day their PR was merged (25 Oct, 7 Nov, 14 Nov, 28 Nov), matching the team rule in the README.
+- **Review before merge:** 12 of 13 merged PRs had a teammate approval and green CI.
+
+### What we would do differently
+
+- **Run the sprints in Jira.** Sprint 0 has been "active" since 18 October and Sprints 1–8 were never started or completed, so burndown, velocity and sprint reports are empty and the board did not show the current week. Start and close each sprint on its dates.
+- **Estimate work.** No story points were entered (0 on every sprint), so capacity and progress could not be measured.
+- **Keep the board clean.** Template items ("Görev 1–3", "Alt görev 2.1") were left in Sprint 0 and show as overdue; delete them during setup.
+- **Spread the commits.** Almost all code was committed from one account (58 of 61 non-merge commits). Even when work is shared, each member should commit and open PRs for their own tasks so contributions are visible.
+- **Write E2E tests with each module.** Dedicated browser tests for M5–M8 arrived only in v1.0, and that is when the calendar time-zone bug was found.
+- **Never merge without review.** PR #4 was merged with no recorded approval.
+
+### Team additions (TO-CONFIRM)
+
+- Samet Coşkun:
+- Derman Dilara Arslan:
+- Emre Güven:
 
 
 **Provider note (2026-11-28):** GitHub Models was retired 2026-07-30. SCRUM-52 Gemini migration was reviewed and merged as PR #11; the team subsequently reported a real Gemini response using synthetic input. CI mock tests are separate from this live evidence. Any shared API key must be revoked/rotated. See README's local verification command.

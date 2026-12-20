@@ -69,7 +69,16 @@ function registerModuleRoutes(app, db) {
     if (!validDate(week)) return res.status(400).json({ error: 'week must be YYYY-MM-DD.' });
     const after = new Date(week + 'T00:00:00.000Z');
     after.setUTCDate(after.getUTCDate()+7);
-    const rows = db.prepare('SELECT id,title,starts_at AS startsAt,ends_at AS endsAt FROM events WHERE child_id=? AND starts_at>=? AND starts_at<? ORDER BY starts_at').all(child.id, week+'T00:00:00.000Z', after.toISOString());
+    let start = week + 'T00:00:00.000Z', end = after.toISOString();
+    // Optional from/to: the browser's local Monday 00:00 → next Monday, so early-Monday local events
+    // (e.g. 01:00 in UTC+3, which is Sunday in UTC) are not dropped from the calendar.
+    const { from, to } = req.query;
+    if (from !== undefined || to !== undefined) {
+      if (!validTime(from) || !validTime(to) || Date.parse(to) <= Date.parse(from) || Date.parse(to) - Date.parse(from) > 8 * 86400000)
+        return res.status(400).json({ error: 'from/to must be a valid range of at most 8 days.' });
+      start = new Date(from).toISOString(); end = new Date(to).toISOString();
+    }
+    const rows = db.prepare('SELECT id,title,starts_at AS startsAt,ends_at AS endsAt FROM events WHERE child_id=? AND starts_at>=? AND starts_at<? ORDER BY starts_at').all(child.id, start, end);
     return res.json(rows);
   });
   app.post('/api/children/:childId/events', authenticate, (req, res) => {

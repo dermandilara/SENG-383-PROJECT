@@ -1,4 +1,5 @@
 import React,{useEffect,useState} from 'react';
+import {localDateKey} from './weekStart';
 async function request(path,token,options={}) {
   const res=await fetch(path,{...options,headers:{Authorization:'Bearer '+token,...(options.body?{'Content-Type':'application/json'}:{})}});
   if(!res.ok){const j=await res.json().catch(()=>({}));throw Error(j.error||'Request failed: '+res.status);}
@@ -6,9 +7,10 @@ async function request(path,token,options={}) {
 }
 export default function Week10({token,role,userId,childId,week,refreshKey}) {
   const [observations,setObservations]=useState([]),[docs,setDocs]=useState([]),[stats,setStats]=useState(null);
-  const [note,setNote]=useState(''),[observedOn,setObservedOn]=useState('2026-11-18');
+  const [note,setNote]=useState(''),[observedOn,setObservedOn]=useState(()=>localDateKey(new Date()));
   const [editing,setEditing]=useState(null),[editText,setEditText]=useState('');
   const [file,setFile]=useState(null),[result,setResult]=useState(null),[error,setError]=useState('');
+  const [feedback,setFeedback]=useState('');
   const [busy,setBusy]=useState(false),[version,setVersion]=useState(0);
   useEffect(()=>{
     let live=true;
@@ -92,15 +94,18 @@ export default function Week10({token,role,userId,childId,week,refreshKey}) {
       <p>Summarizes the selected week's authorized synthetic records; not medical advice or a diagnosis.</p>
       <button type="button" disabled={busy} onClick={()=>act(async()=>{
         const r=await request('/api/children/'+childId+'/summary',token,{method:'POST',body:JSON.stringify({week})});
-        setResult(r);
+        setResult(r);setFeedback('');
       })}>Generate weekly summary</button>
       {result&&<div><strong>{result.label} ({result.mode} mode)</strong>
         <p>{result.text}</p><p><strong>Source records:</strong></p>
         {result.sources.length?<ul>{result.sources.map((s,i)=><li key={i}>
           <a href={'#source-'+s.kind+'-'+s.id}>{s.kind} #{s.id}: {s.label}</a>
         </li>)}</ul>:<p>No records in selected week.</p>}
-        <button type="button" onClick={()=>act(()=>request('/api/summaries/'+result.id+'/feedback',token,{method:'POST',body:JSON.stringify({feedback:'helpful'})}))}>Helpful</button>
-        <button type="button" onClick={()=>act(()=>request('/api/summaries/'+result.id+'/feedback',token,{method:'POST',body:JSON.stringify({feedback:'incorrect'})}))}>Incorrect</button>
+        {['helpful','incorrect'].map(value=><button key={value} type="button" disabled={busy} onClick={()=>act(async()=>{
+          await request('/api/summaries/'+result.id+'/feedback',token,{method:'POST',body:JSON.stringify({feedback:value})});
+          setFeedback(value);
+        })}>{value==='helpful'?'Helpful':'Incorrect'}</button>)}
+        {feedback&&<p role="status">Feedback saved: {feedback}</p>}
       </div>}
     </section>
   </div>;
