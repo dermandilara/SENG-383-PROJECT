@@ -27,3 +27,11 @@ export function localDateKey(date) {
   const day = String(date.getDate()).padStart(2, '0');
   return year + '-' + month + '-' + day;
 }
+
+// Query for the events API: the week key plus the browser-local Monday 00:00 → next Monday 00:00 range.
+export function weekRangeQuery(weekStart) {
+  const [year, month, day] = weekStart.split('-').map(Number);
+  const from = new Date(year, month - 1, day).toISOString();
+  const to = new Date(year, month - 1, day + 7).toISOString();
+  return 'week=' + encodeURIComponent(weekStart) + '&from=' + encodeURIComponent(from) + '&to=' + encodeURIComponent(to);
+}

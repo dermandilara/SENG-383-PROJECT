@@ -36,5 +36,11 @@ for (const [title, description, area, dueDate, done] of sampleTasks) {
       .run(1, id('parent@example.test'), title, description, area, dueDate, done, done ? '2026-11-17T10:00:00.000Z' : null);
   }
 }
-console.log('Synthetic demo accounts, events and tasks are ready for Week 8. No real child data is used.');
+// v1.0 demo: one fictional specialist observation in the same week so M5, M7 and M8 have data to show.
+const sampleNote = 'Demo: Followed a three-step reading routine with prompts (synthetic example).';
+if (!db.prepare('SELECT 1 FROM observations WHERE child_id=1 AND note=?').get(sampleNote)) {
+  db.prepare('INSERT INTO observations(child_id,author_id,observed_on,note) VALUES(?,?,?,?)')
+    .run(1, id('specialist@example.test'), '2026-11-18', sampleNote);
+}
+console.log('Synthetic demo accounts, events, tasks and observations are ready (week of 2026-11-16). No real child data is used.');
 db.close();
