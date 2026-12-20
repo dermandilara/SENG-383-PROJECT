@@ -201,7 +201,7 @@ Recorded 2026-12-20 on branch `SCRUM-29-week12-v1-final` (Jira SCRUM-29), prepar
 - **Keep the board clean.** Template items ("Görev 1–3", "Alt görev 2.1") were left in Sprint 0 and showed as overdue until they were removed on 20 December; delete them during setup.
 - **Spread the commits.** Almost all code was committed from one account (58 of 61 non-merge commits). Even when work is shared, each member should commit and open PRs for their own tasks so contributions are visible.
 - **Write E2E tests with each module.** Dedicated browser tests for M5–M8 arrived only in v1.0, and that is when the calendar time-zone bug was found.
-- **Never merge without review.** PR #4 and PR #14 were merged with no recorded approval, and PR #16 (final documentation) only had verbal approval.
+- **Never merge without review.** PR #4 and PR #14 were merged with no recorded approval, and PR #16 and PR #17 (final documentation) only had verbal approval.
 
 ### Team additions
 
