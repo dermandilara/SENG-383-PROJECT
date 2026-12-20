@@ -168,7 +168,7 @@ Recorded 2026-12-20 on branch `SCRUM-29-week12-v1-final` (Jira SCRUM-29), prepar
 |---|---|---|
 | Playwright E2E for every module M1–M8 | Done locally: 19 tests in 9 specs, all passing on a fresh and a reused database | `e2e/m1-…` to `e2e/m8-…spec.cjs` |
 | Measured branch coverage ≥60% | Backend 93.06%, frontend 92.18%; both suites now fail below 60% | `backend/jest.config.cjs`, `frontend/vite.config.js` |
-| v1.0 release | Done: PR #15 approved and merged by Derman Dilara Arslan; tag `v1.0` and GitHub release on `main` (792b322) | [RELEASE_NOTES_v1.0.md](RELEASE_NOTES_v1.0.md), [v1.0 release](https://github.com/dermandilara/SENG-383-PROJECT/releases/tag/v1.0) |
+| v1.0 release | Done: PR #15 approved and merged by Derman Dilara Arslan; tag `v1.0` and GitHub release on `main` (496e438) | [RELEASE_NOTES_v1.0.md](RELEASE_NOTES_v1.0.md), [v1.0 release](https://github.com/dermandilara/SENG-383-PROJECT/releases/tag/v1.0) |
 | Final report | Done: measured data, members' own statements, AI declarations, lessons and the Windows install check | [FINAL_REPORT.md](FINAL_REPORT.md) |
 | PMP-6 retrospective | Done: evidence-based retrospective below with each member's own point | SCRUM-30 (owner: Derman Dilara Arslan) |
 | Week 12 Jira screenshot | Done: captured 2026-12-20 from the authenticated Jira board (unmodified) | [All 51 work items Done](img/jira-week12-all-work.jpg), [6 items resolved in Week 12](img/jira-week12-resolved.jpg) |

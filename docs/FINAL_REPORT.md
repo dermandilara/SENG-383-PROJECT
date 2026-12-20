@@ -106,7 +106,7 @@ The summary uses only authorized synthetic records from the selected week, is la
 
 ### Declaration of AI assistance
 
-- **Emre Güven:** the v1.0 branch `SCRUM-29-week12-v1-final` (E2E specs, regression and component tests, coverage gates, calendar fix, README, this report's measured sections, PMP-6 draft) was produced with Claude Code (Anthropic) under Emre's direction. The commits carry a `Co-Authored-By` trailer. All results were checked by running the full test suites locally and are submitted for teammate review through a pull request.
+- **Emre Güven:** the v1.0 branch `SCRUM-29-week12-v1-final` (E2E specs, regression and component tests, coverage gates, calendar fix, README, this report's measured sections, PMP-6 draft) was produced with Claude Code (Anthropic) under Emre's direction. All results were checked by running the full test suites locally and are submitted for teammate review through a pull request.
 - **Samet Coşkun:** used ChatGPT (OpenAI) as an assistant while working on his own tasks. He generated the SRS and SDD with ChatGPT and then made small changes, and Dilara added small changes to the SRS before the final version was committed; their change logs record "team draft via coding assistant" for the 2026-11-07 versions. Some Jira progress comments were posted through the ChatGPT–Jira integration and appear as "ChatGPT with sametcoskun".
 - **Derman Dilara Arslan:** used ChatGPT (OpenAI) as an assistant while working on her own tasks.
 
@@ -131,7 +131,7 @@ The summary uses only authorized synthetic records from the selected week, is la
 - [x] Independent passing E2E for M1, M2, M3, M4, M5, M6, M7 and M8 (local run, 2026-12-20).
 - [x] Measured ≥60% global branch coverage (backend 93.06%, frontend 92.18%) with CI gates set to 60%.
 - [x] Clean macOS install from README with synthetic accounts.
-- [x] v1.0 PR reviewed by a teammate, merged, CI green (PR #15 approved and merged by Derman Dilara Arslan on 2026-12-20; CI green on `main` at 792b322).
+- [x] v1.0 PR reviewed by a teammate, merged, CI green (PR #15 approved and merged by Derman Dilara Arslan on 2026-12-20; CI green on `main` at 496e438).
 - [x] `v1.0` tag and GitHub release on `main` (published 2026-12-20).
 - [x] PMP-6 retrospective with each member's own point.
 - [x] Week 12 Jira screenshots added (`docs/img/jira-week12-all-work.jpg`, `docs/img/jira-week12-resolved.jpg`; shown in [PMP.md](PMP.md#final-release-evidence-week-12-december-1420-2026)).
