@@ -6,7 +6,7 @@
 **Repository:** https://github.com/dermandilara/SENG-383-PROJECT  
 **Jira:** https://hexagon-seng383.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog
 
-> **Evidence policy.** Every number in this report was measured or read from GitHub/Jira on 2026-12-20. Items marked **TO-CONFIRM** need a statement from the named team member before submission; they are not filled in on anyone's behalf.
+> **Evidence policy.** Every number in this report was measured or read from GitHub/Jira on 2026-12-20. Members' own statements, AI declarations and lessons were supplied by the team members and collected by Emre Güven; nothing in them is inferred beyond what the members reported and what GitHub and Jira show.
 
 ## 1. Executive summary
 
@@ -89,7 +89,7 @@ PR #4 and PR #14 were merged without a recorded review; the other 13 merged PRs 
 - **M1–M8 E2E:** every module has its own spec (see the table in the README), including the three SRS critical flows and API-level checks that refused users get HTTP 401/403.
 - **NFR-01:** 100 synthetic tasks; 10 of 10 list requests completed under 2 s (automated test).
 - **NFR-03:** unlinked specialists and children receive 403 for protected resources (backend and E2E tests).
-- **Clean install:** fresh `git clone` on macOS, `npm install`, `npm run seed`, backend and frontend started, M1–M8 checked manually in a browser. **Windows clean install of v1.0: TO-CONFIRM** by a teammate using [LOCAL_DEMO_GUIDE.md](LOCAL_DEMO_GUIDE.md).
+- **Clean install:** fresh `git clone` on macOS, `npm install`, `npm run seed`, backend and frontend started, M1–M8 checked manually in a browser. **Windows clean install of v1.0:** tested by the team on Windows on 2026-12-20 ([LOCAL_DEMO_GUIDE.md](LOCAL_DEMO_GUIDE.md) describes the steps); no issues reported. The published v1.0 release ZIP was also downloaded and started on macOS on 2026-12-20, and its health endpoint reported `v1.0`.
 - **CI:** GitHub Actions runs backend tests, frontend tests and build, and Playwright on every pull request to `main`. The v1.0 PR result is recorded in [PMP.md](PMP.md#final-release-evidence-week-12-december-1420-2026).
 
 ### Known limitations
@@ -138,6 +138,6 @@ The summary uses only authorized synthetic records from the selected week, is la
 - [x] Own statements in section 4.
 - [x] Declarations of AI assistance in section 6.
 - [x] Lessons learned in section 8.
-- [ ] Remaining TO-CONFIRM item: Windows install (section 5).
+- [x] Windows clean install (section 5).
 - [ ] Gemini key rotated.
 - [ ] Demo / presentation in the group's assigned slot (Sprint 8, Dec 21–27).
