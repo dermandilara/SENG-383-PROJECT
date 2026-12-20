@@ -310,6 +310,7 @@ The old Week 5 demo remains on the logged-out screen; role-based working UI is i
 | 2026-10-25 | Initial architecture outline | Team |
 | 2026-11-07 | Expanded architecture, module mapping, ER model, API contract, three flows and UI wireframes | Team draft via coding assistant; pending team review |
 | 2026-11-28 | M5–M8 implementation candidate, SQLite BLOB document storage, Monday due-date statistics and mock/Gemini API adapter | Week 10 branch; awaiting review |
+| 2026-12-20 | v1.0: `GET /events` accepts optional `from`/`to` (browser-local week range, at most 8 days); `App.jsx` split from `main.jsx` for testing | Emre Güven (v1.0 PR, pending review) |
 
 **Design boundaries:** No sign-up/invitation service, no admin panel, no mobile app, no cloud deployment, no diagnosis/treatment output, and no real child data.
 
