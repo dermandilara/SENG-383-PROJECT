@@ -2,19 +2,26 @@
 
 Team Hexagon: Samet Coşkun, Derman Dilara Arslan, Emre Güven
 
+A local web application where parents, linked specialists and children coordinate a child's weekly schedule, tasks, observations and documents, with role-based weekly AI summaries. **Synthetic data only. Never enter real children's information.**
+
 ## Status and releases
 
-- **v0.0:** React/Vite → Express → SQLite walking skeleton using only synthetic demo tasks. Git tag: `v0.0`.
-- **Week 7 implementation merged to main:** M1 login/JWT/role-aware UI and initial M2–M4 authorized API/screens. These M1–M4 features were published as the **v0.1 GitHub release** after peer review and CI.
-- **v0.2 (published 2026-11-28):** M5 observations, M6 protected documents, M7 weekly statistics, M8 role-based AI summary (mock mode and optional Gemini API). PR #9 peer-reviewed, merged; CI green.
+| Release | Scope | Status |
+|---|---|---|
+| v0.0 | React/Vite → Express → SQLite walking skeleton | Published (tag `v0.0`) |
+| v0.1 | M1–M4: login/roles, specialist links, weekly schedule, tasks | Published (tag `v0.1`) |
+| v0.2 | M5–M8: observations, documents, statistics, AI summary | Published 2026-11-28 (tag `v0.2`) |
+| **v1.0** | M1–M8 final: per-module E2E tests, ≥60% coverage gates, calendar time-zone fix, final report and PMP-6 | **Release candidate** on branch `SCRUM-29-week12-v1-final`; tag `v1.0` after teammate review, merge and green CI |
+
+Release notes: [docs/RELEASE_NOTES_v1.0.md](docs/RELEASE_NOTES_v1.0.md)
 
 ## Requirements
 
-Node.js 20+ and npm. No Docker or cloud deployment.
+Node.js 20+ (Node 22 LTS recommended, the version CI uses) and npm. No Docker or cloud deployment.
 
 ## Run locally
 
-Open two terminal windows from this project root.
+Open two terminals in the project root.
 
 **Terminal 1 — backend**
 
@@ -25,7 +32,7 @@ npm run seed
 npm start
 ```
 
-The API runs at http://localhost:3001. Open http://localhost:3001/api/health for a JSON health response.
+The API runs at http://localhost:3001 (health check: http://localhost:3001/api/health → `{"status":"ok","version":"v1.0"}`).
 
 **Terminal 2 — frontend**
 
@@ -35,88 +42,103 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. Use the synthetic accounts below. To show the Week 8 calendar choose **Week beginning: 2026-11-16** (the app shows a 7-day Monday–Sunday view). Example events and tasks appear after `npm run seed`. The separate v0.0 demo task area is only displayed before login.
+Open http://localhost:5173. To see the seeded demo records choose **Week beginning: 2026-11-16**. On Windows PowerShell use `npm.cmd` instead of `npm`; see [docs/LOCAL_DEMO_GUIDE.md](docs/LOCAL_DEMO_GUIDE.md) for a step-by-step M1–M8 walkthrough.
 
-### Synthetic M1 accounts (local learning only)
+### Synthetic accounts (local coursework only)
 
-After `npm run seed`, all these fictional accounts use password `DemoPass123!` (local coursework only):
+After `npm run seed`, all accounts use password `DemoPass123!`.
 
 | Email | Role | Purpose |
 |---|---|---|
 | parent@example.test | parent | Owns Example Child |
-| specialist@example.test | specialist | Linked to Example Child |
-| child@example.test | child | Example Child's account |
-| unlinked@example.test | specialist | Deliberately not linked; used for authorization tests |
+| specialist@example.test | specialist | Linked to Example Child (teacher) |
+| child@example.test | child | Example Child's own account |
+| unlinked@example.test | specialist | Not linked; used to show access is refused |
 
-**Do not enter real children's personal information.** These demo credentials are not for public deployment. For non-local environments, configure a strong `JWT_SECRET`; the fallback is for local study only.
+The seed script is idempotent. It creates one fictional event, two tasks and one specialist observation in the week of 2026-11-16. For any non-local environment set a strong `JWT_SECRET`; the built-in fallback is for local study only and is refused when `NODE_ENV=production`.
+
+## Features (M1–M8)
+
+| Module | What it does | Who |
+|---|---|---|
+| M1 Login and roles | Email/password login, JWT, role from the database, role-specific navigation | Everyone |
+| M2 Specialist links | Link a registered specialist by email and type; unlink after confirmation; access is revoked immediately | Parent |
+| M3 Weekly schedule | Monday–Sunday calendar in the browser's local time; create dated events | Parent, linked specialist create; child views |
+| M4 Tasks | Assign tasks with title, description, area, due date; child marks own tasks done; assigner sees status | Parent, specialist assign; child completes |
+| M5 Observations | Dated specialist entries, "(edited)" marker after the author edits | Specialist writes; parent reads; child has no access |
+| M6 Documents | Upload PDF/PNG/JPEG/GIF (≤3 MB, content signature checked), list, view, download | Parent, linked specialist |
+| M7 Weekly statistics | Completed/total and percentage for tasks due in the selected week, overall and per area | Parent, linked specialist |
+| M8 AI weekly summary | Role-specific prompts, "AI-generated" label, links to source records, helpful/incorrect feedback; advisory only | Parent, linked specialist |
 
 ## API endpoints
 
-- `GET /api/health`: health response
-- `GET /api/demo-tasks`, `POST /api/demo-tasks`: public v0.0 synthetic demo only
-- `POST /api/auth/login`: JWT on valid seeded email/password
-- `GET /api/auth/me`: authenticated account
-- `GET /api/children/:childId`: child access authorization example; 403 if not owned/linked/own account
-- `GET /api/children`: list only children available to the logged-in role
-- `GET/POST/DELETE /api/children/:childId/specialists`: M2 parent link management
-- `GET/POST /api/children/:childId/events`: M3 weekly events
-- `GET/POST /api/children/:childId/tasks`, `PATCH /api/tasks/:taskId/done`: M4 tasks
+- `GET /api/health`; `GET/POST /api/demo-tasks` (public v0.0 demo only)
+- `POST /api/auth/login`, `GET /api/auth/me`
+- `GET /api/children`, `GET /api/children/:childId`
+- M2: `GET/POST /api/children/:childId/specialists`, `DELETE /api/children/:childId/specialists/:specialistId`
+- M3: `GET /api/children/:childId/events?week=YYYY-MM-DD[&from=ISO&to=ISO]`, `POST /api/children/:childId/events`
+- M4: `GET/POST /api/children/:childId/tasks`, `PATCH /api/tasks/:taskId/done`
+- M5: `GET/POST /api/children/:childId/observations`, `PATCH /api/observations/:id`
+- M6: `GET/POST /api/children/:childId/documents`, `GET /api/documents/:id/download`
+- M7: `GET /api/children/:childId/statistics?week=YYYY-MM-DD` (Monday)
+- M8: `POST /api/children/:childId/summary`, `POST /api/summaries/:id/feedback`
 
-M1–M4 were published in v0.1; M5–M8 were merged through reviewed PR #9 and published in v0.2. Live Gemini access is configurable. A team member reported a successful synthetic-data live Gemini response in Week 10; credentials must be rotated after accidental disclosure.
+All child-data endpoints require `Authorization: Bearer <token>` and return 403 for accounts that do not own, are not, or are not linked to the child.
 
-## Tests
+## AI provider configuration
+
+The default is `AI_MODE=mock`: deterministic text for tests, CI and offline demos. It is **not** a live AI response. For live Gemini, set `AI_MODE=gemini` and `GEMINI_API_KEY` in the backend terminal only (optional `GEMINI_MODEL`, default `gemini-2.5-flash-lite`), then run `node src/checkGemini.js` from `backend` to send synthetic-only data. Never commit keys, show them on screen or put them in Jira. **Rotate any Gemini key that was shared earlier in the project.** GitHub Models (the original provider) was retired on 2026-07-30.
+
+## Tests and quality gates
 
 ```bash
-cd backend && npm test
-cd ../frontend && npm test && npm run build
+cd backend && npm test                    # Jest + Supertest, coverage gate 60%
+cd ../frontend && npm test && npm run build   # Vitest + React Testing Library, coverage gate 60%
 ```
 
 ```bash
-# From the project root, use the installed Playwright test runner
+# From the project root (backend seeded once with npm run seed)
 npm install --no-save @playwright/test@1.58.2
 npx playwright install chromium
 npx playwright test
 ```
 
-GitHub Actions workflows are in `.github/workflows/`. The Playwright E2E workflow seeds synthetic accounts automatically. All test and PR changes should be reviewed before merge.
+Measured on 2026-12-20 (macOS, Node 22.24.0, Chromium headless 145):
 
-### Instructor Week 8 walkthrough
+| Suite | Tests | Statements | Branches | Functions | Lines |
+|---|---:|---:|---:|---:|---:|
+| Backend (Jest) | 37 | 97.16% | 93.06% | 98.27% | 100% |
+| Frontend (Vitest) | 27 | 100% | 92.18% | 98.14% | 100% |
+| Browser E2E (Playwright) | 19 | – | – | – | – |
 
-See [docs/WEEK8_DEMO.md](docs/WEEK8_DEMO.md) for the exact demo order, expected outcomes, reset steps, common questions, acceptance checklist and fallback if the demo machine cannot connect. The fixed fictional example event is on 18 November 2026; the seed script is idempotent. The v0.1 tag/release is already published. Do not publish v0.2 before tests and teammate review.
+Both unit suites fail CI if any coverage metric drops below 60%. Playwright runs with one worker because all specs share one seeded SQLite database.
+
+### One Playwright spec per module
+
+| Spec | Covers |
+|---|---|
+| `e2e/m1-login-roles.spec.cjs` | Parent/child role views, wrong password, API rejects missing/invalid tokens (critical flow 1) |
+| `e2e/m2-specialist-links.spec.cjs` | Link → API access opens → unlink with confirmation → API 403; unregistered email error (critical flow 2) |
+| `e2e/m3-weekly-schedule.spec.cjs` | Seven-day grid, specialist creates event, week navigation, child read-only |
+| `e2e/m4-tasks.spec.cjs` | Parent assigns, child completes, assigner sees Done; API refuses outsiders (critical flow 3) |
+| `e2e/m5-observations.spec.cjs` | Specialist adds/edits entry with "(edited)" marker; parent reads; child refused |
+| `e2e/m6-documents.spec.cjs` | Upload, metadata list, view, download, spoofed file rejected, child/unlinked refused |
+| `e2e/m7-statistics.spec.cjs` | Overall and per-area percentages for a selected week, next week and empty week; outsiders refused |
+| `e2e/m8-ai-summary.spec.cjs` | Parent/specialist prompts, AI-generated label, source links, feedback; child refused |
+| `e2e/walking-skeleton.spec.cjs` | v0.0 browser → API → SQLite persistence |
+
+GitHub Actions workflows are in `.github/workflows/` and run all three suites on every pull request to `main`.
 
 ## Documents and Jira
 
-- `docs/SRS.md`: M1–M8 requirements and three critical acceptance flows
-- `docs/SDD.md`: architecture, ER/data model and matching sequence diagrams
-- `docs/PMP.md`: Jira sprint plan and progress reviews
+- [docs/SRS.md](docs/SRS.md): M1–M8 requirements, NFRs and critical flows
+- [docs/SDD.md](docs/SDD.md): architecture, data model and sequence diagrams
+- [docs/PMP.md](docs/PMP.md): sprint plan, progress reviews (PMP-1…5) and retrospective (PMP-6)
+- [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md): final report
+- [docs/LOCAL_DEMO_GUIDE.md](docs/LOCAL_DEMO_GUIDE.md): Windows run instructions and demo walkthrough
+- [docs/WEEK11_FINAL_PREP.md](docs/WEEK11_FINAL_PREP.md), [docs/WEEK8_DEMO.md](docs/WEEK8_DEMO.md): historical weekly checklists
 - Jira: https://hexagon-seng383.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog
 
 ## Team Git workflow
 
-Branch names and commit messages begin with a Jira issue key. Changes are proposed via Pull Request and reviewed by another developer before merge into `main`. Only completed, merged work is marked Done in Jira.
-
-
-## Week 10 v0.2 release — PUBLISHED
-
-Four new sections appear for signed-in adults: **M5 observations** (specialist writes/edits, parent reads), **M6 documents** (PDF/PNG/JPEG/GIF, 3 MB maximum; encrypted transport is required outside localhost), **M7 statistics** (tasks due in selected Monday–Sunday week, completed/total and by area), **M8 AI summaries** (separate parent/specialist prompts, explicit AI-generated label, clickable source record IDs and feedback). Child accounts cannot access M5–M8.
-
-API: `GET/POST /api/children/:childId/observations`, `PATCH /api/observations/:id`; `GET/POST /api/children/:childId/documents`, `GET /api/documents/:id/download`; `GET /api/children/:childId/statistics?week=YYYY-MM-DD`; `POST /api/children/:childId/summary`, `POST /api/summaries/:id/feedback`. M6 uses a small base64 JSON upload payload with server-side magic-byte checks, storing synthetic bytes in SQLite; protected download requires an Authorization header.
-
-**AI configuration:** Local/CI default `AI_MODE=mock` (deterministic test output, **not** a live AI response). GitHub Models was retired by GitHub on 2026-07-30; the former GitHub Models endpoint is unsupported. To use **Gemini API**, configure `AI_MODE=gemini` and `GEMINI_API_KEY` only in the backend terminal; optional `GEMINI_MODEL` defaults to `gemini-2.5-flash-lite` (verify model availability for your account). Do not commit credentials or real child data. Output is advisory, not a diagnosis or treatment.
-
-**Live Gemini verification, on Windows PowerShell:** Obtain a key via [Google AI Studio](https://aistudio.google.com/apikey). In a local terminal in the `backend` directory, set `$env:AI_MODE='gemini'`, then `$env:GEMINI_API_KEY=Read-Host 'Gemini API key'`. Run `node src/checkGemini.js` to send *synthetic-only* data and print the actual AI response. The key is neither printed nor stored by the script. A successful output is the evidence needed for the live-provider Jira ticket. If the provider returns HTTP 403 or 404, verify key permissions, model access and `GEMINI_MODEL`; do not claim success until a real response is received.
-
-**Acceptance:** Run `cd backend && npm test` and read the branch coverage in the printed report; target >=40%. Run `cd frontend && npm test && npm run build`; run Playwright on a seeded local app for the 3 critical flows. PR review, CI and the v0.2 release are complete. The actual Jira v0.2 screenshot is in `docs/img/jira-v02.png`. A member reported a successful Gemini live response with synthetic data. The shared API key must be revoked/rotated before final acceptance.
-
-## Week 11 — PMP-5 and final readiness
-
-- [PMP-5 factual progress review](docs/PMP.md#pmp-5-progress-review-final-preparation-week-11-december-713-2026)
-- [Week 11 final readiness / Week 12 gap analysis](docs/WEEK11_FINAL_PREP.md)
-- [Final report working draft (not yet a final report)](docs/FINAL_REPORT_DRAFT.md)
-
-Week 11 requires PMP-5 via a reviewed GitHub PR and a genuine Week 11 Jira board screenshot. The v1.0 release, measured branch coverage >=60%, independent M1–M8 E2E tests, final report and PMP-6 are Week 12 deliverables and must not be claimed complete prematurely. Rotate any previously exposed Gemini API keys.
-
-
-### Demo rehearsal and Windows quick start
-
-Follow [docs/LOCAL_DEMO_GUIDE.md](docs/LOCAL_DEMO_GUIDE.md) for the latest main ZIP, two PowerShell terminals, demo accounts and M1–M8 walkthrough. Use the latest `main` source rather than the historical v0.2 release tag if you need the Gemini migration. The printable Turkish PDF was shared separately with the team.
+Branch names and commit messages begin with a Jira issue key. Changes go through a pull request reviewed by another developer before merging into `main`. Only completed, merged work is marked Done in Jira.

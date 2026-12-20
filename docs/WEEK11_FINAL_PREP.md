@@ -19,23 +19,23 @@
 - [x] PMP-5 preparation [PR #12](https://github.com/dermandilara/SENG-383-PROJECT/pull/12) approved by Dilara and merged on 2026-12-06 with backend/frontend/Playwright CI passing. **Still pending:** actual Week 11 review observations and screenshot; mark SCRUM-29 and PMP-5 Done only after final evidence and accepted follow-up merge.
 - [ ] Run the prepared [clean-install Windows commands and troubleshoot guide](LOCAL_DEMO_GUIDE.md) on a fresh ZIP/clone with Node 20+; local execution has not been confirmed in this review. On Windows use `npm.cmd` when needed and synthetic demo accounts only.
 - [x] Prepared [M1–M8 local demonstration guide](LOCAL_DEMO_GUIDE.md) and shared a printable Turkish PDF. **Not yet verified:** running all eight modules on a clean teammate computer; mark rehearsal passes only after observing them.
-- [x] Created [final report working draft](FINAL_REPORT_DRAFT.md) with architecture, testing, limitations, contributions and AI-assistance declaration placeholders. **Still pending:** verified actual metrics, individual contributions, final results and approval for Week 12; this draft is not the completed final report.
+- [x] Created [final report working draft](FINAL_REPORT.md) with architecture, testing, limitations, contributions and AI-assistance declaration placeholders. **Still pending:** verified actual metrics, individual contributions, final results and approval for Week 12; this draft is not the completed final report.
 - [ ] Revoke/rotate the previously exposed Gemini API key. Store any new key in a backend-only local environment; do not include it in screen captures, GitHub, Jira or the report.
 
-## Current verification matrix and Week 12 E2E gap
+## Verification matrix (updated 2026-12-20 for v1.0)
 
-| Module | Existing evidence | Next Week 12 action |
+| Module | Week 11 gap | v1.0 evidence |
 |---|---|---|
-| M1 | `e2e/week10.spec.cjs`: role-specific login / child screens | Keep independent M1 test passing |
-| M2 | `e2e/week10.spec.cjs`: link and unlink; API checks in unit/API suites | Ensure unlinked API access explicitly rejected in final E2E |
-| M3 | `e2e/m1-m4.spec.cjs`: seven-day weekly schedule and specialist event | Keep as independent M3 flow |
-| M4 | `e2e/week10.spec.cjs`: parent assigns, child marks done | Keep as independent M4 flow |
-| M5 | `e2e/week10.spec.cjs`: specialist adds observation, but combined with M8 summary | Add distinct M5 E2E for edit marker and child exclusion |
-| M6 | Backend tests cover protected file upload and download | **Add independent Playwright upload/list/preview/download and child exclusion** |
-| M7 | Backend tests cover statistics calculations | **Add independent Playwright selected-week overall/by-area percentages** |
-| M8 | `e2e/week10.spec.cjs`: specialist sourced summary in mock mode; separate Gemini provider tests | **Add independent parent/specialist M8 E2E** with visible AI-generated label/source links/feedback; keep live API out of CI |
+| M1 | Combined in `week10.spec.cjs` | `e2e/m1-login-roles.spec.cjs` |
+| M2 | Combined; API rejection not shown in E2E | `e2e/m2-specialist-links.spec.cjs` (API 200 while linked, 403 after unlink) |
+| M3 | In `m1-m4.spec.cjs` | `e2e/m3-weekly-schedule.spec.cjs` |
+| M4 | Combined | `e2e/m4-tasks.spec.cjs` (assigner sees Done) |
+| M5 | Combined with M8 | `e2e/m5-observations.spec.cjs` (edit marker, child refused) |
+| M6 | **No E2E** | `e2e/m6-documents.spec.cjs` (upload, list, view, download, spoof rejected, child/unlinked refused) |
+| M7 | **No E2E** | `e2e/m7-statistics.spec.cjs` (overall and per-area %, empty week) |
+| M8 | Specialist only | `e2e/m8-ai-summary.spec.cjs` (parent and specialist prompts, label, sources, feedback) |
 
-**Coverage:** `backend/jest.config.cjs` currently requires 40% **global branch** coverage. This verifies the Week 10 gate only. Measure actual numbers from `npm test` and build new regression tests until >=60%, then update Jest's threshold to 60 and check CI. Do not change threshold without reaching it.
+**Coverage:** Jest and Vitest thresholds are now 60% for statements, branches, functions and lines. Measured 2026-12-20: backend 93.06% branches, frontend 92.18% branches.
 
 ## Review notes and follow-up evidence
 
