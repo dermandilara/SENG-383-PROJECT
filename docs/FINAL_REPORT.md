@@ -134,7 +134,7 @@ The summary uses only authorized synthetic records from the selected week, is la
 - [x] v1.0 PR reviewed by a teammate, merged, CI green (PR #15 approved and merged by Derman Dilara Arslan on 2026-12-20; CI green on `main` at 792b322).
 - [x] `v1.0` tag and GitHub release on `main` (published 2026-12-20).
 - [x] PMP-6 retrospective with each member's own point.
-- [ ] Week 11/12 Jira screenshot added.
+- [x] Week 12 Jira screenshots added (`docs/img/jira-week12-all-work.jpg`, `docs/img/jira-week12-resolved.jpg`; shown in [PMP.md](PMP.md#final-release-evidence-week-12-december-1420-2026)).
 - [x] Own statements in section 4.
 - [x] Declarations of AI assistance in section 6.
 - [x] Lessons learned in section 8.

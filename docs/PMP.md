@@ -134,7 +134,7 @@ The Jira board has one sprint per academic week, which is more detailed than the
 ### Jira board evidence
 
 - **Board:** https://hexagon-seng383.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog
-- **Week 11 authentic screenshot:** **PENDING**. Capture an unmodified, authenticated screenshot during the Week 11 review (December 7–13), with Sprint 6 and relevant task statuses visible. Commit it to `docs/img/jira-week11.png` through a peer-reviewed PR, and replace this placeholder with a relative image link. A Week 10 screenshot is not Week 11 evidence.
+- **Week 11 authentic screenshot:** not captured during Week 11 (December 7–13). Unmodified Week 12 screenshots of the authenticated Jira board were captured on 2026-12-20 instead; see [Final release evidence](#final-release-evidence-week-12-december-1420-2026).
 - **Previous v0.2 screenshot:** `docs/img/jira-v02.png` exists in main, and is historical Week 9/10 evidence only.
 
 ### Scope, schedule and plan adjustments
@@ -171,9 +171,15 @@ Recorded 2026-12-20 on branch `SCRUM-29-week12-v1-final` (Jira SCRUM-29), prepar
 | v1.0 release | Done: PR #15 approved and merged by Derman Dilara Arslan; tag `v1.0` and GitHub release on `main` (792b322) | [RELEASE_NOTES_v1.0.md](RELEASE_NOTES_v1.0.md), [v1.0 release](https://github.com/dermandilara/SENG-383-PROJECT/releases/tag/v1.0) |
 | Final report | Done: measured data, members' own statements, AI declarations, lessons and the Windows install check | [FINAL_REPORT.md](FINAL_REPORT.md) |
 | PMP-6 retrospective | Done: evidence-based retrospective below with each member's own point | SCRUM-30 (owner: Derman Dilara Arslan) |
-| Week 11/12 Jira screenshot | **Pending** authentic capture by a team member | `docs/img/` |
+| Week 12 Jira screenshot | Done: captured 2026-12-20 from the authenticated Jira board (unmodified) | [All 51 work items Done](img/jira-week12-all-work.jpg), [6 items resolved in Week 12](img/jira-week12-resolved.jpg) |
 | v1.0 PR CI result | Done: PR #15 passed backend, frontend, build and browser-e2e; `main` green after merge | GitHub Actions |
 | Jira status cleanup | Done 2026-12-20: SCRUM-56 and PMP-3 epic SCRUM-7 moved to Done, four empty template items removed, Sprint 0 closed, all 51 work items Done | Jira SCRUM board |
+
+**Week 12 Jira screenshots (2026-12-20, unmodified):** every SCRUM work item is Done, and six items were resolved in Week 12 (`resolved >= 2026-12-14`). The board view itself is empty because no sprint is active after Sprint 0 was closed, so the "All work" search is used.
+
+![All SCRUM work items Done on 2026-12-20](img/jira-week12-all-work.jpg)
+
+![SCRUM work items resolved in Week 12](img/jira-week12-resolved.jpg)
 
 **Deviation:** Sprint 7 (Dec 14–20) work was concentrated on the last day of the sprint. SCRUM-56 (In Review since Nov 14) and PMP-3 epic SCRUM-7 (In Progress although its only task was Done) were only cleaned up in Jira on 2026-12-20.
 
