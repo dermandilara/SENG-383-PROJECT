@@ -169,7 +169,7 @@ Recorded 2026-12-20 on branch `SCRUM-29-week12-v1-final` (Jira SCRUM-29), prepar
 | Playwright E2E for every module M1–M8 | Done locally: 19 tests in 9 specs, all passing on a fresh and a reused database | `e2e/m1-…` to `e2e/m8-…spec.cjs` |
 | Measured branch coverage ≥60% | Backend 93.06%, frontend 92.18%; both suites now fail below 60% | `backend/jest.config.cjs`, `frontend/vite.config.js` |
 | v1.0 release | Done: PR #15 approved and merged by Derman Dilara Arslan; tag `v1.0` and GitHub release on `main` (792b322) | [RELEASE_NOTES_v1.0.md](RELEASE_NOTES_v1.0.md), [v1.0 release](https://github.com/dermandilara/SENG-383-PROJECT/releases/tag/v1.0) |
-| Final report | Written with measured data and members' own statements; Windows install, AI declarations and lessons still TO-CONFIRM | [FINAL_REPORT.md](FINAL_REPORT.md) |
+| Final report | Written with measured data, members' own statements and AI declarations; Windows install and lessons still TO-CONFIRM | [FINAL_REPORT.md](FINAL_REPORT.md) |
 | PMP-6 retrospective | Evidence-based draft below; needs confirmation by all three members | SCRUM-30 (owner: Derman Dilara Arslan) |
 | Week 11/12 Jira screenshot | **Pending** authentic capture by a team member | `docs/img/` |
 | v1.0 PR CI result | Done: PR #15 passed backend, frontend, build and browser-e2e; `main` green after merge | GitHub Actions |

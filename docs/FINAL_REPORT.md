@@ -107,8 +107,8 @@ The summary uses only authorized synthetic records from the selected week, is la
 ### Declaration of AI assistance
 
 - **Emre Güven:** the v1.0 branch `SCRUM-29-week12-v1-final` (E2E specs, regression and component tests, coverage gates, calendar fix, README, this report's measured sections, PMP-6 draft) was produced with Claude Code (Anthropic) under Emre's direction. The commits carry a `Co-Authored-By` trailer. All results were checked by running the full test suites locally and are submitted for teammate review through a pull request.
-- **Samet Coşkun:** **TO-CONFIRM.** The SRS and SDD change logs record "team draft via coding assistant" for the 2026-11-07 versions.
-- **Derman Dilara Arslan:** **TO-CONFIRM.**
+- **Samet Coşkun:** used ChatGPT (OpenAI) as an assistant while working on his own tasks. The SRS and SDD documents were generated with ChatGPT and then edited with small changes; their change logs record "team draft via coding assistant" for the 2026-11-07 versions. Some Jira progress comments were posted through the ChatGPT–Jira integration and appear as "ChatGPT with sametcoskun".
+- **Derman Dilara Arslan:** used ChatGPT (OpenAI) as an assistant while working on her own tasks.
 
 ## 7. Project management
 
@@ -133,6 +133,7 @@ The summary uses only authorized synthetic records from the selected week, is la
 - [x] `v1.0` tag and GitHub release on `main` (published 2026-12-20).
 - [ ] PMP-6 retrospective confirmed by all three members; Week 11/12 Jira screenshot added.
 - [x] Own statements in section 4.
-- [ ] Remaining TO-CONFIRM items: Windows install (section 5), AI declarations (section 6), lessons learned (section 8).
+- [x] Declarations of AI assistance in section 6.
+- [ ] Remaining TO-CONFIRM items: Windows install (section 5), lessons learned (section 8).
 - [ ] Gemini key rotated.
 - [ ] Demo / presentation in the group's assigned slot (Sprint 8, Dec 21–27).
