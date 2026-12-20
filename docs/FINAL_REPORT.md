@@ -69,7 +69,7 @@ Facts from GitHub and Jira on 2026-12-20, before the v1.0 pull request. Commit c
 | Derman Dilara Arslan | M3, M6 / 13 tasks | 2 commits (repository setup, CI template) | Approved 13 and merged 13 of the 15 PRs up to and including v1.0 |
 | Emre Güven | M2, M5, M8 / 12 tasks | 1 commit (README) before v1.0 | v1.0 PR #15: E2E specs, regression tests, coverage gates, calendar fix, final docs |
 
-PR #4 and PR #14 were merged without a recorded review; the other 13 PRs up to v1.0 had a teammate approval. PR #16 (this final documentation update) was approved verbally by all three members and merged without a recorded GitHub review.
+PR #4 and PR #14 were merged without a recorded review; the other 13 PRs up to v1.0 had a teammate approval. PR #16 and PR #17 (the final documentation updates after v1.0) were approved verbally by all three members and merged without a recorded GitHub review.
 
 #### Own statements
 
