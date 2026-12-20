@@ -6,7 +6,7 @@
 **Repository:** https://github.com/dermandilara/SENG-383-PROJECT  
 **Jira:** https://hexagon-seng383.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog
 
-> **Evidence policy.** Every number in this report was measured or read from GitHub/Jira on 2026-12-20. Items marked **TO-CONFIRM** need a statement from the named team member before submission; they are not filled in on anyone's behalf.
+> **Evidence policy.** Every number in this report was measured or read from GitHub/Jira on 2026-12-20. Members' own statements, AI declarations and lessons were supplied by the team members and collected by Emre Güven; nothing in them is inferred beyond what the members reported and what GitHub and Jira show.
 
 ## 1. Executive summary
 
@@ -61,15 +61,21 @@ Details, ER model and sequence diagrams: [SDD](SDD.md).
 
 ### Individual contributions
 
-Facts from GitHub and Jira on 2026-12-20, before the v1.0 pull request. Commit counts do not show pair programming, reviews, testing or documentation done outside Git, so **each member must confirm or correct their own row**.
+Facts from GitHub and Jira on 2026-12-20, before the v1.0 pull request. Commit counts do not show pair programming, reviews, testing or documentation done outside Git, so each member's own statement follows the table.
 
-| Member | Jira (epics / tasks assigned) | Git (non-merge commits, all branches) | Pull requests | Own statement |
-|---|---|---|---|---|
-| Samet Coşkun | M1, M4, M7 / 12 tasks | 58 commits, +2,732 / −206 lines | Opened PRs #1–#14 | **TO-CONFIRM** |
-| Derman Dilara Arslan | M3, M6 / 13 tasks | 2 commits (repository setup, CI template) | Reviewed and merged 12 PRs | **TO-CONFIRM** |
-| Emre Güven | M2, M5, M8 / 12 tasks | 1 commit (README) before v1.0 | v1.0 PR: E2E specs, regression tests, coverage gates, calendar fix, final docs | **TO-CONFIRM** |
+| Member | Jira (epics / tasks assigned) | Git (non-merge commits, all branches) | Pull requests |
+|---|---|---|---|
+| Samet Coşkun | M1, M4, M7 / 12 tasks | 58 commits, +2,732 / −206 lines | Opened PRs #1–#14 |
+| Derman Dilara Arslan | M3, M6 / 13 tasks | 2 commits (repository setup, CI template) | Approved 13 and merged 13 of the 15 PRs up to and including v1.0 |
+| Emre Güven | M2, M5, M8 / 12 tasks | 1 commit (README) before v1.0 | v1.0 PR #15: E2E specs, regression tests, coverage gates, calendar fix, final docs |
 
-PR #4 was merged without a recorded review; all other merged PRs had a teammate approval.
+PR #4 and PR #14 were merged without a recorded review; the other 13 PRs up to v1.0 had a teammate approval. PR #16 (this final documentation update) was approved verbally by all three members and merged without a recorded GitHub review.
+
+#### Own statements
+
+- **Samet Coşkun:** I owned the M1, M4 and M7 epics. In PMP-1 I built the local walking skeleton and the README (SCRUM-22), and in PMP-2 I prepared and maintained the SDD (SCRUM-25). I also created all 51 work items on the Jira board. Beyond my own modules, I implemented most of the application code and documentation: the walking skeleton and CI (Oct 25), the first versions of the SRS and SDD and M1–M4 (Nov 7–14), M5–M8 and the Gemini migration (Nov 28), and the Week 11 demo guide and final-report draft (Dec 6–11). I opened PRs #1–#14.
+- **Derman Dilara Arslan:** I owned the M3 and M6 epics. In PMP-1 I created the GitHub repository and the first CI workflow (Oct 17), verified the Jira setup and documented the team roles (SCRUM-20). In PMP-2 I owned the SRS task (SCRUM-24): Samet generated the SRS with ChatGPT, I added small changes, and the final version was committed to the repository from Samet's account. I was the team's main reviewer: I approved 13 of the 15 pull requests up to v1.0 and merged 13 of them, including the v1.0 PR. I also owned SCRUM-30 (PMP-6).
+- **Emre Güven:** I owned the M2, M5 and M8 epics. In PMP-1 I connected the team's GitHub repository to Jira (SCRUM-21), and in PMP-2 I refined the backlog, assigned task owners and planned the sprints (SCRUM-23). Before v1.0 my own Git contribution was limited to the README; the M2, M5 and M8 code in the repository was committed from Samet's account. In Week 12 I prepared the v1.0 release (PR #15): one E2E spec per module (M1–M8), backend regression tests, frontend component tests, 60% coverage gates, the calendar time-zone fix, the final report, the release notes and the PMP-6 draft. I also cleaned up the Jira board and published the v1.0 GitHub release.
 
 ## 5. Testing and quality
 
@@ -83,7 +89,7 @@ PR #4 was merged without a recorded review; all other merged PRs had a teammate 
 - **M1–M8 E2E:** every module has its own spec (see the table in the README), including the three SRS critical flows and API-level checks that refused users get HTTP 401/403.
 - **NFR-01:** 100 synthetic tasks; 10 of 10 list requests completed under 2 s (automated test).
 - **NFR-03:** unlinked specialists and children receive 403 for protected resources (backend and E2E tests).
-- **Clean install:** fresh `git clone` on macOS, `npm install`, `npm run seed`, backend and frontend started, M1–M8 checked manually in a browser. **Windows clean install of v1.0: TO-CONFIRM** by a teammate using [LOCAL_DEMO_GUIDE.md](LOCAL_DEMO_GUIDE.md).
+- **Clean install:** fresh `git clone` on macOS, `npm install`, `npm run seed`, backend and frontend started, M1–M8 checked manually in a browser. **Windows clean install of v1.0:** tested by the team on Windows on 2026-12-20 ([LOCAL_DEMO_GUIDE.md](LOCAL_DEMO_GUIDE.md) describes the steps); no issues reported. The published v1.0 release ZIP was also downloaded and started on macOS on 2026-12-20, and its health endpoint reported `v1.0`.
 - **CI:** GitHub Actions runs backend tests, frontend tests and build, and Playwright on every pull request to `main`. The v1.0 PR result is recorded in [PMP.md](PMP.md#final-release-evidence-week-12-december-1420-2026).
 
 ### Known limitations
@@ -100,13 +106,13 @@ The summary uses only authorized synthetic records from the selected week, is la
 
 ### Declaration of AI assistance
 
-- **Emre Güven:** the v1.0 branch `SCRUM-29-week12-v1-final` (E2E specs, regression and component tests, coverage gates, calendar fix, README, this report's measured sections, PMP-6 draft) was produced with Claude Code (Anthropic) under Emre's direction. The commits carry a `Co-Authored-By` trailer. All results were checked by running the full test suites locally and are submitted for teammate review through a pull request.
-- **Samet Coşkun:** **TO-CONFIRM.** The SRS and SDD change logs record "team draft via coding assistant" for the 2026-11-07 versions.
-- **Derman Dilara Arslan:** **TO-CONFIRM.**
+- **Emre Güven:** the v1.0 branch `SCRUM-29-week12-v1-final` (E2E specs, regression and component tests, coverage gates, calendar fix, README, this report's measured sections, PMP-6 draft) was produced with Claude Code (Anthropic) under Emre's direction. All results were checked by running the full test suites locally and are submitted for teammate review through a pull request.
+- **Samet Coşkun:** used ChatGPT (OpenAI) as an assistant while working on his own tasks. He generated the SRS and SDD with ChatGPT and then made small changes, and Dilara added small changes to the SRS before the final version was committed; their change logs record "team draft via coding assistant" for the 2026-11-07 versions. Some Jira progress comments were posted through the ChatGPT–Jira integration and appear as "ChatGPT with sametcoskun".
+- **Derman Dilara Arslan:** used ChatGPT (OpenAI) as an assistant while working on her own tasks.
 
 ## 7. Project management
 
-- Plan, progress reviews and retrospective: [PMP.md](PMP.md). 55 Jira work items; 34 of 37 implementation and PMP tasks Done on 2026-12-20; all M1–M8 epics Done.
+- Plan, progress reviews and retrospective: [PMP.md](PMP.md). 51 Jira work items after four empty template items were removed; all 51 Done on 2026-12-20, including every M1–M8 and PMP epic. Sprint 0 was closed on 2026-12-20.
 - Branches and commit messages use Jira keys (57 of 61 non-merge commits before v1.0).
 - External SENG 440 test-team meetings were cancelled by a course update; internal PR review and CI continued.
 
@@ -115,17 +121,23 @@ The summary uses only authorized synthetic records from the selected week, is la
 - **Provider retirement:** GitHub Models was retired on 2026-07-30; the team moved to Gemini behind the same adapter and kept the mock for CI.
 - **ZIP vs Git installs:** downloading ZIPs caused confusion about updates; the local demo guide now documents both routes.
 - **Late E2E coverage:** M6 and M7 had no browser tests until v1.0. Writing one spec per module earlier would have caught the calendar time-zone issue sooner.
-- **Jira hygiene:** see PMP-6. Sprints were planned but not started or closed in Jira, so burndown and velocity reports are empty.
-- **TO-CONFIRM:** each member's own lessons.
+- **Jira hygiene:** see PMP-6. Sprint 0 stayed active from 18 October until it was closed on 20 December, and Sprints 1–8 were planned but never started in Jira, so burndown and velocity reports are empty.
+- **Samet Coşkun (SDD; M1, M4, M7):** Generating the SDD with ChatGPT gave us a complete first version quickly, but it had to be realigned with the real implementation on Nov 7 and again for v0.2 on Nov 28. Next time I would update the design together with each module instead of fixing it afterwards.
+- **Derman Dilara Arslan (SRS; M3, M6):** The time-zone bug in the M3 calendar was only found in v1.0: CI runs in UTC, so an event early on Monday in Türkiye (UTC+3) disappeared without any test failing. Browser tests for M3 in our own time zone, and for M6 from the start, would have found problems much earlier.
+- **Emre Güven (M2, M5, M8):** The v1.0 calendar fix uses the local week, but the M8 summary still groups events by UTC week, so an event early on Monday can appear in the previous week's summary. When a shared rule such as "what is a week" changes, every module that uses it has to be checked together.
 
 ## 9. Final hand-in checklist
 
 - [x] Independent passing E2E for M1, M2, M3, M4, M5, M6, M7 and M8 (local run, 2026-12-20).
 - [x] Measured ≥60% global branch coverage (backend 93.06%, frontend 92.18%) with CI gates set to 60%.
 - [x] Clean macOS install from README with synthetic accounts.
-- [ ] v1.0 PR reviewed by a teammate, merged, CI green.
-- [ ] `v1.0` tag and GitHub release on `main`.
-- [ ] PMP-6 retrospective confirmed by all three members; Week 11/12 Jira screenshot added.
-- [ ] TO-CONFIRM rows in sections 4, 5 and 6 completed by each member.
+- [x] v1.0 PR reviewed by a teammate, merged, CI green (PR #15 approved and merged by Derman Dilara Arslan on 2026-12-20; CI green on `main` at 496e438).
+- [x] `v1.0` tag and GitHub release on `main` (published 2026-12-20).
+- [x] PMP-6 retrospective with each member's own point.
+- [x] Week 12 Jira screenshots added (`docs/img/jira-week12-all-work.jpg`, `docs/img/jira-week12-resolved.jpg`; shown in [PMP.md](PMP.md#final-release-evidence-week-12-december-1420-2026)).
+- [x] Own statements in section 4.
+- [x] Declarations of AI assistance in section 6.
+- [x] Lessons learned in section 8.
+- [x] Windows clean install (section 5).
 - [ ] Gemini key rotated.
 - [ ] Demo / presentation in the group's assigned slot (Sprint 8, Dec 21–27).

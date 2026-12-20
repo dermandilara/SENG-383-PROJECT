@@ -134,7 +134,7 @@ The Jira board has one sprint per academic week, which is more detailed than the
 ### Jira board evidence
 
 - **Board:** https://hexagon-seng383.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog
-- **Week 11 authentic screenshot:** **PENDING**. Capture an unmodified, authenticated screenshot during the Week 11 review (December 7–13), with Sprint 6 and relevant task statuses visible. Commit it to `docs/img/jira-week11.png` through a peer-reviewed PR, and replace this placeholder with a relative image link. A Week 10 screenshot is not Week 11 evidence.
+- **Week 11 authentic screenshot:** not captured during Week 11 (December 7–13). Unmodified Week 12 screenshots of the authenticated Jira board were captured on 2026-12-20 instead; see [Final release evidence](#final-release-evidence-week-12-december-1420-2026).
 - **Previous v0.2 screenshot:** `docs/img/jira-v02.png` exists in main, and is historical Week 9/10 evidence only.
 
 ### Scope, schedule and plan adjustments
@@ -168,39 +168,48 @@ Recorded 2026-12-20 on branch `SCRUM-29-week12-v1-final` (Jira SCRUM-29), prepar
 |---|---|---|
 | Playwright E2E for every module M1–M8 | Done locally: 19 tests in 9 specs, all passing on a fresh and a reused database | `e2e/m1-…` to `e2e/m8-…spec.cjs` |
 | Measured branch coverage ≥60% | Backend 93.06%, frontend 92.18%; both suites now fail below 60% | `backend/jest.config.cjs`, `frontend/vite.config.js` |
-| v1.0 release | Release candidate; tag after teammate review, merge and green CI | [RELEASE_NOTES_v1.0.md](RELEASE_NOTES_v1.0.md) |
-| Final report | Written with measured data; members' own statements marked TO-CONFIRM | [FINAL_REPORT.md](FINAL_REPORT.md) |
-| PMP-6 retrospective | Evidence-based draft below; needs confirmation by all three members | SCRUM-30 (owner: Derman Dilara Arslan) |
-| Week 11/12 Jira screenshot | **Pending** authentic capture by a team member | `docs/img/` |
-| v1.0 PR CI result | **Pending** until the PR is opened | GitHub Actions |
+| v1.0 release | Done: PR #15 approved and merged by Derman Dilara Arslan; tag `v1.0` and GitHub release on `main` (496e438) | [RELEASE_NOTES_v1.0.md](RELEASE_NOTES_v1.0.md), [v1.0 release](https://github.com/dermandilara/SENG-383-PROJECT/releases/tag/v1.0) |
+| Final report | Done: measured data, members' own statements, AI declarations, lessons and the Windows install check | [FINAL_REPORT.md](FINAL_REPORT.md) |
+| PMP-6 retrospective | Done: evidence-based retrospective below with each member's own point | SCRUM-30 (owner: Derman Dilara Arslan) |
+| Week 12 Jira screenshot | Done: captured 2026-12-20 from the authenticated Jira board (unmodified) | [All 51 work items Done](img/jira-week12-all-work.jpg), [6 items resolved in Week 12](img/jira-week12-resolved.jpg) |
+| v1.0 PR CI result | Done: PR #15 passed backend, frontend, build and browser-e2e; `main` green after merge | GitHub Actions |
+| Jira status cleanup | Done 2026-12-20: SCRUM-56 and PMP-3 epic SCRUM-7 moved to Done, four empty template items removed, Sprint 0 closed, all 51 work items Done | Jira SCRUM board |
 
-**Deviation:** Sprint 7 (Dec 14–20) work was concentrated on the last day of the sprint. SCRUM-56 (In Review since Nov 14) and PMP-3 epic SCRUM-7 (In Progress although its only task is Done) still need status cleanup in Jira.
+**Week 12 Jira screenshots (2026-12-20, unmodified):** every SCRUM work item is Done, and six items were resolved in Week 12 (`resolved >= 2026-12-14`). The board view itself is empty because no sprint is active after Sprint 0 was closed, so the "All work" search is used.
+
+![All SCRUM work items Done on 2026-12-20](img/jira-week12-all-work.jpg)
+
+![SCRUM work items resolved in Week 12](img/jira-week12-resolved.jpg)
+
+**Deviation:** Sprint 7 (Dec 14–20) work was concentrated on the last day of the sprint. SCRUM-56 (In Review since Nov 14) and PMP-3 epic SCRUM-7 (In Progress although its only task was Done) were only cleaned up in Jira on 2026-12-20.
 
 ## PMP-6. Retrospective
 
-> **Draft prepared 2026-12-20 from Jira and GitHub data.** Each point below is a fact that can be checked on the board or in the repository. The team should discuss it, add their own observations and confirm before SCRUM-30 is marked Done. No meeting is claimed here.
+> **Prepared 2026-12-20 from Jira and GitHub data.** Each point in the first two lists is a fact that can be checked on the board or in the repository; each member added their own point under "Team additions". No meeting is claimed here.
 
 ### What worked well in using Jira
 
 - **Traceability between Jira and Git:** 57 of 61 non-merge commits and every feature branch start with a Jira key, so each merged PR can be traced to its task (e.g. SCRUM-43–54 → PR #9).
 - **Clear epic structure:** eight module epics (M1–M8) and six PMP epics, each module split into implement / build UI / test tasks with one owner, gave an even assignment (13 / 12 / 12 tasks).
 - **Done means merged:** tasks were generally moved to Done on the day their PR was merged (25 Oct, 7 Nov, 14 Nov, 28 Nov), matching the team rule in the README.
-- **Review before merge:** 12 of 13 merged PRs had a teammate approval and green CI.
+- **Review before merge:** 13 of the 15 PRs up to v1.0 had a teammate approval and green CI.
 
 ### What we would do differently
 
-- **Run the sprints in Jira.** Sprint 0 has been "active" since 18 October and Sprints 1–8 were never started or completed, so burndown, velocity and sprint reports are empty and the board did not show the current week. Start and close each sprint on its dates.
+- **Run the sprints in Jira.** Sprint 0 stayed "active" from 18 October until 20 December and Sprints 1–8 were never started or completed, so burndown, velocity and sprint reports are empty and the board did not show the current week. Start and close each sprint on its dates.
 - **Estimate work.** No story points were entered (0 on every sprint), so capacity and progress could not be measured.
-- **Keep the board clean.** Template items ("Görev 1–3", "Alt görev 2.1") were left in Sprint 0 and show as overdue; delete them during setup.
+- **Keep the board clean.** Template items ("Görev 1–3", "Alt görev 2.1") were left in Sprint 0 and showed as overdue until they were removed on 20 December; delete them during setup.
 - **Spread the commits.** Almost all code was committed from one account (58 of 61 non-merge commits). Even when work is shared, each member should commit and open PRs for their own tasks so contributions are visible.
 - **Write E2E tests with each module.** Dedicated browser tests for M5–M8 arrived only in v1.0, and that is when the calendar time-zone bug was found.
-- **Never merge without review.** PR #4 was merged with no recorded approval.
+- **Never merge without review.** PR #4 and PR #14 were merged with no recorded approval, and PR #16 (final documentation) only had verbal approval.
 
-### Team additions (TO-CONFIRM)
+### Team additions
 
-- Samet Coşkun:
-- Derman Dilara Arslan:
-- Emre Güven:
+Each member's point about Jira, related to their own tasks:
+
+- **Samet Coşkun (created the backlog):** Creating the whole backlog up front, with implement, UI and test tasks for every module, made the plan and the Jira keys in our branches clear. I should also have entered story points when creating the items; without them no velocity could be measured.
+- **Derman Dilara Arslan (Jira setup, SCRUM-20; repository owner):** The trial items created on the first day of the Jira setup ("Görev 1–3", "Alt görev 2.1") stayed in Sprint 0 and showed as overdue until December; they should be deleted during setup. As the repository owner I would also turn on branch protection for `main`, because PR #4 and PR #14 were merged without an approval.
+- **Emre Güven (backlog and sprint planning, SCRUM-23; GitHub–Jira link, SCRUM-21):** I planned Sprints 1–8 with dates in Jira, but they were never started, so the board never showed the current week and the burndown reports stayed empty. Planning is not enough: each sprint has to be started and closed on its dates. Connecting GitHub to Jira worked well together with Jira keys in branch and commit names.
 
 
 **Provider note (2026-11-28):** GitHub Models was retired 2026-07-30. SCRUM-52 Gemini migration was reviewed and merged as PR #11; the team subsequently reported a real Gemini response using synthetic input. CI mock tests are separate from this live evidence. Any shared API key must be revoked/rotated. See README's local verification command.
