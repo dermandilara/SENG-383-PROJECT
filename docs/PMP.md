@@ -192,7 +192,7 @@ Recorded 2026-12-20 on branch `SCRUM-29-week12-v1-final` (Jira SCRUM-29), prepar
 - **Traceability between Jira and Git:** 57 of 61 non-merge commits and every feature branch start with a Jira key, so each merged PR can be traced to its task (e.g. SCRUM-43–54 → PR #9).
 - **Clear epic structure:** eight module epics (M1–M8) and six PMP epics, each module split into implement / build UI / test tasks with one owner, gave an even assignment (13 / 12 / 12 tasks).
 - **Done means merged:** tasks were generally moved to Done on the day their PR was merged (25 Oct, 7 Nov, 14 Nov, 28 Nov), matching the team rule in the README.
-- **Review before merge:** 13 of 15 merged PRs had a teammate approval and green CI.
+- **Review before merge:** 13 of the 15 PRs up to v1.0 had a teammate approval and green CI.
 
 ### What we would do differently
 
@@ -201,7 +201,7 @@ Recorded 2026-12-20 on branch `SCRUM-29-week12-v1-final` (Jira SCRUM-29), prepar
 - **Keep the board clean.** Template items ("Görev 1–3", "Alt görev 2.1") were left in Sprint 0 and showed as overdue until they were removed on 20 December; delete them during setup.
 - **Spread the commits.** Almost all code was committed from one account (58 of 61 non-merge commits). Even when work is shared, each member should commit and open PRs for their own tasks so contributions are visible.
 - **Write E2E tests with each module.** Dedicated browser tests for M5–M8 arrived only in v1.0, and that is when the calendar time-zone bug was found.
-- **Never merge without review.** PR #4 and PR #14 were merged with no recorded approval.
+- **Never merge without review.** PR #4 and PR #14 were merged with no recorded approval, and PR #16 (final documentation) only had verbal approval.
 
 ### Team additions
 

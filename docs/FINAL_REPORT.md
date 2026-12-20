@@ -66,15 +66,15 @@ Facts from GitHub and Jira on 2026-12-20, before the v1.0 pull request. Commit c
 | Member | Jira (epics / tasks assigned) | Git (non-merge commits, all branches) | Pull requests |
 |---|---|---|---|
 | Samet Coşkun | M1, M4, M7 / 12 tasks | 58 commits, +2,732 / −206 lines | Opened PRs #1–#14 |
-| Derman Dilara Arslan | M3, M6 / 13 tasks | 2 commits (repository setup, CI template) | Approved 13 and merged 13 of the 15 PRs, including v1.0 |
+| Derman Dilara Arslan | M3, M6 / 13 tasks | 2 commits (repository setup, CI template) | Approved 13 and merged 13 of the 15 PRs up to and including v1.0 |
 | Emre Güven | M2, M5, M8 / 12 tasks | 1 commit (README) before v1.0 | v1.0 PR #15: E2E specs, regression tests, coverage gates, calendar fix, final docs |
 
-PR #4 and PR #14 were merged without a recorded review; the other 13 merged PRs had a teammate approval.
+PR #4 and PR #14 were merged without a recorded review; the other 13 PRs up to v1.0 had a teammate approval. PR #16 (this final documentation update) was approved verbally by all three members and merged without a recorded GitHub review.
 
 #### Own statements
 
 - **Samet Coşkun:** I owned the M1, M4 and M7 epics. In PMP-1 I built the local walking skeleton and the README (SCRUM-22), and in PMP-2 I prepared and maintained the SDD (SCRUM-25). I also created all 51 work items on the Jira board. Beyond my own modules, I implemented most of the application code and documentation: the walking skeleton and CI (Oct 25), the first versions of the SRS and SDD and M1–M4 (Nov 7–14), M5–M8 and the Gemini migration (Nov 28), and the Week 11 demo guide and final-report draft (Dec 6–11). I opened PRs #1–#14.
-- **Derman Dilara Arslan:** I owned the M3 and M6 epics. In PMP-1 I created the GitHub repository and the first CI workflow (Oct 17), verified the Jira setup and documented the team roles (SCRUM-20). In PMP-2 I owned the SRS task (SCRUM-24): Samet generated the SRS with ChatGPT, I added small changes, and the final version was committed to the repository from Samet's account. I was the team's main reviewer: I approved 13 of the 15 pull requests and merged 13 of them, including the v1.0 PR. I also owned SCRUM-30 (PMP-6).
+- **Derman Dilara Arslan:** I owned the M3 and M6 epics. In PMP-1 I created the GitHub repository and the first CI workflow (Oct 17), verified the Jira setup and documented the team roles (SCRUM-20). In PMP-2 I owned the SRS task (SCRUM-24): Samet generated the SRS with ChatGPT, I added small changes, and the final version was committed to the repository from Samet's account. I was the team's main reviewer: I approved 13 of the 15 pull requests up to v1.0 and merged 13 of them, including the v1.0 PR. I also owned SCRUM-30 (PMP-6).
 - **Emre Güven:** I owned the M2, M5 and M8 epics. In PMP-1 I connected the team's GitHub repository to Jira (SCRUM-21), and in PMP-2 I refined the backlog, assigned task owners and planned the sprints (SCRUM-23). Before v1.0 my own Git contribution was limited to the README; the M2, M5 and M8 code in the repository was committed from Samet's account. In Week 12 I prepared the v1.0 release (PR #15): one E2E spec per module (M1–M8), backend regression tests, frontend component tests, 60% coverage gates, the calendar time-zone fix, the final report, the release notes and the PMP-6 draft. I also cleaned up the Jira board and published the v1.0 GitHub release.
 
 ## 5. Testing and quality
